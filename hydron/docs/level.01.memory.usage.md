@@ -4,8 +4,8 @@
 | MODS | 8606 | ingame/level_0/vision.mod |
 | E01N | 49152 | ingame/level_0/Moon_Enemy32xrotate_02b_FIX.png |
 | E01H | 24576 | ingame/level_0/Moon_Enemy32xrotate_02b_hit_FIX.png |
-| E02N | 12288 | ingame/level_0/Moon_Enemy_16x_rotate_PLACEHOLDER.png |
-| E02H | 6144 | ingame/level_0/Moon_Enemy_16x_rotate_hit_PLACEHOLDER.png |
+| E02N | 12288 | ingame/level_0/GreenWing_16x_rotate.png |
+| E02H | 6144 | ingame/level_0/GreenWing_16x_rotate_hit.png |
 | SBU0 | 8228 | ingame/common/player_bullets_0.wav |
 | IGCL | 2580 | ingame/common/ingame_copperlist.asm |
 | SEH0 | 536 | ingame/common/enemy_hit.wav |
@@ -16,14 +16,16 @@
 # other mem data file(s)
 | ID | size in bytes | filename |
 | --- | --- | --- |
-| file index | 672 | |
+| file index | 712 | |
 | MODP | 8252 | ingame/level_0/vision.mod |
 | COLS | 64 | ingame/level_0/Hydron_Tiles.png |
 | TLS0 | 86016 | ingame/level_0/Hydron_Tiles.png |
-| MAPT | 26580 | ingame/level_0/MAP_001.tmx |
+| MAPT | 27760 | ingame/level_0/MAP_001.tmx |
 | EM01 | 1000 | ingame/level_0/simple_topleft_to_downright.svg |
 | EM02 | 1600 | ingame/level_0/simple_multiple_paths.svg |
 | EM03 | 3000 | ingame/level_0/little_loop.svg |
+| EM04 | 1200 | ingame/level_0/topleft_flat_down_to_rightbottom.svg |
+| EM05 | 1200 | ingame/level_0/topright_flat_down_to_leftbottom.svg |
 | BT00 | 294 | .bobtype |
 | ET00 | 20 | .enemytype |
 | BT01 | 294 | .bobtype |
@@ -55,6 +57,6 @@
 | stack | 16384 |
 | code | 26550 |
 | om struct | 7636 |
-| datafiles | 131564 |
-| total | 182134 |
-| free | 342154 |
+| datafiles | 135184 |
+| total | 185754 |
+| free | 338534 |
