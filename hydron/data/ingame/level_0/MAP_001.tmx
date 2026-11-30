@@ -808,7 +808,7 @@
 </data>
  </layer>
  <objectgroup id="2" name="enemies layer">
-  <object id="1" type="ET00" gid="449" x="-32" y="12550" width="32" height="32">
+  <object id="1" type="ET01" gid="449" x="-32" y="12550" width="32" height="32">
    <properties>
     <property name="movement" value="EM01"/>
     <property name="spawn_add_to_level_ypos" type="int" value="200"/>
@@ -817,7 +817,7 @@
     <property name="spawn_screen_ypos" type="int" value="0"/>
    </properties>
   </object>
-  <object id="2" type="ET00" gid="449" x="-32" y="11938" width="32" height="32">
+  <object id="2" type="ET01" gid="449" x="-32" y="11938" width="32" height="32">
    <properties>
     <property name="movement" value="EM02"/>
     <property name="spawn_add_to_level_ypos" type="int" value="200"/>
@@ -826,7 +826,7 @@
     <property name="spawn_screen_ypos" type="int" value="0"/>
    </properties>
   </object>
-  <object id="3" type="ET00" gid="449" x="38" y="11628" width="32" height="32">
+  <object id="3" type="ET01" gid="449" x="38" y="11628" width="32" height="32">
    <properties>
     <property name="movement" value="EM03"/>
     <property name="spawn_multi_count" type="int" value="12"/>
@@ -834,7 +834,7 @@
     <property name="spawn_screen_ypos" type="int" value="256"/>
    </properties>
   </object>
-  <object id="4" type="ET01" gid="513" x="0" y="10400" width="16" height="16">
+  <object id="4" type="ET02" gid="513" x="0" y="10400" width="16" height="16">
    <properties>
     <property name="movement" value="EM04"/>
     <property name="spawn_add_to_level_ypos" type="int" value="200"/>
@@ -843,7 +843,7 @@
     <property name="spawn_screen_ypos" type="int" value="-24"/>
    </properties>
   </object>
-  <object id="5" type="ET01" gid="513" x="32" y="10400" width="16" height="16">
+  <object id="5" type="ET02" gid="513" x="32" y="10400" width="16" height="16">
    <properties>
     <property name="movement" value="EM04"/>
     <property name="spawn_add_to_level_ypos" type="int" value="200"/>
@@ -852,7 +852,7 @@
     <property name="spawn_screen_ypos" type="int" value="-48"/>
    </properties>
   </object>
-  <object id="6" type="ET01" gid="513" x="240" y="9980" width="16" height="16">
+  <object id="6" type="ET02" gid="513" x="240" y="9980" width="16" height="16">
    <properties>
     <property name="movement" value="EM05"/>
     <property name="spawn_add_to_level_ypos" type="int" value="200"/>
@@ -861,7 +861,7 @@
     <property name="spawn_screen_ypos" type="int" value="-24"/>
    </properties>
   </object>
-  <object id="7" type="ET01" gid="513" x="208" y="9980" width="16" height="16">
+  <object id="7" type="ET02" gid="513" x="208" y="9980" width="16" height="16">
    <properties>
     <property name="movement" value="EM05"/>
     <property name="spawn_add_to_level_ypos" type="int" value="200"/>

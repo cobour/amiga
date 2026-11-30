@@ -74,6 +74,15 @@ targetFiles:
         flattenedTileFormat: 16x16
         colorsLimit: 64
         withMask: false
+      - filename: ingame/level_0/ShieldWall_32x.png
+        id: E03N
+        flattenedTileFormat: 32x32
+        colorsLimit: 64
+      - filename: ingame/level_0/ShieldWall_32x_hit.png
+        id: E03H
+        flattenedTileFormat: 32x32
+        colorsLimit: 64
+        withMask: false
 
   - filename: F100
     description: ingame_other_common
@@ -169,14 +178,14 @@ targetFiles:
         numberOfSteps:
           - 120
       - filename: .bobtype
-        id: BT00
+        id: BT01
         gfxId: E01N
         gfxHitId: E01H
         width: 32
         height: 32
       - filename: .enemytype
-        id: ET00
-        bobtypeId: BT00
+        id: ET01
+        bobtypeId: BT01
         hitpoints: 3
         score: 10
         boundingBox:
@@ -185,14 +194,14 @@ targetFiles:
           - 28
           - 28
       - filename: .bobtype
-        id: BT01
+        id: BT02
         gfxId: E02N
         gfxHitId: E02H
         width: 16
         height: 16
       - filename: .enemytype
-        id: ET01
-        bobtypeId: BT01
+        id: ET02
+        bobtypeId: BT02
         hitpoints: 2
         score: 5
         boundingBox:
@@ -200,6 +209,22 @@ targetFiles:
           - 1
           - 14
           - 14
+      - filename: .bobtype
+        id: BT03
+        gfxId: E03N
+        gfxHitId: E03H
+        width: 32
+        height: 32
+      - filename: .enemytype
+        id: ET03
+        bobtypeId: BT03
+        hitpoints: 0
+        score: 0
+        boundingBox:
+          - 0
+          - 0
+          - 31
+          - 31
 
 diskimageFiles:
   - filename: Hydron.adf
