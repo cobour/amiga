@@ -65,11 +65,11 @@ targetFiles:
         flattenedTileFormat: 32x32
         colorsLimit: 64
         withMask: false
-      - filename: ingame/level_0/Moon_Enemy_16x_rotate_PLACEHOLDER.png
+      - filename: ingame/level_0/GreenWing_16x_rotate.png
         id: E02N
         flattenedTileFormat: 16x16
         colorsLimit: 64
-      - filename: ingame/level_0/Moon_Enemy_16x_rotate_hit_PLACEHOLDER.png
+      - filename: ingame/level_0/GreenWing_16x_rotate_hit.png
         id: E02H
         flattenedTileFormat: 16x16
         colorsLimit: 64
@@ -158,6 +158,16 @@ targetFiles:
         numberOfDirections: 32
         numberOfSteps:
           - 300
+      - filename: ingame/level_0/topleft_flat_down_to_rightbottom.svg
+        id: EM04
+        numberOfDirections: 32
+        numberOfSteps:
+          - 120
+      - filename: ingame/level_0/topright_flat_down_to_leftbottom.svg
+        id: EM05
+        numberOfDirections: 32
+        numberOfSteps:
+          - 120
       - filename: .bobtype
         id: BT00
         gfxId: E01N
@@ -186,8 +196,8 @@ targetFiles:
         hitpoints: 2
         score: 5
         boundingBox:
-          - 2
-          - 2
+          - 1
+          - 1
           - 14
           - 14
 

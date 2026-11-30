@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="16" height="800" tilewidth="16" tileheight="16" infinite="0" nextlayerid="3" nextobjectid="5">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="16" height="800" tilewidth="16" tileheight="16" infinite="0" nextlayerid="3" nextobjectid="8">
  <tileset firstgid="1" source="Hydron_Tiles_01.tsx"/>
  <tileset firstgid="449" source="enemies_32x32.tsx"/>
  <tileset firstgid="513" source="enemies_16x16.tsx"/>
@@ -821,7 +821,7 @@
    <properties>
     <property name="movement" value="EM02"/>
     <property name="spawn_add_to_level_ypos" type="int" value="200"/>
-    <property name="spawn_multi_count" type="int" value="3"/>
+    <property name="spawn_multi_count" type="int" value="10"/>
     <property name="spawn_multi_delay" type="int" value="30"/>
     <property name="spawn_screen_ypos" type="int" value="0"/>
    </properties>
@@ -834,13 +834,40 @@
     <property name="spawn_screen_ypos" type="int" value="256"/>
    </properties>
   </object>
-  <object id="4" type="ET01" gid="513" x="-19" y="10400" width="16" height="16">
+  <object id="4" type="ET01" gid="513" x="0" y="10400" width="16" height="16">
    <properties>
-    <property name="movement" value="EM01"/>
+    <property name="movement" value="EM04"/>
     <property name="spawn_add_to_level_ypos" type="int" value="200"/>
-    <property name="spawn_multi_count" type="int" value="12"/>
+    <property name="spawn_multi_count" type="int" value="16"/>
     <property name="spawn_multi_delay" type="int" value="18"/>
-    <property name="spawn_screen_ypos" type="int" value="0"/>
+    <property name="spawn_screen_ypos" type="int" value="-24"/>
+   </properties>
+  </object>
+  <object id="5" type="ET01" gid="513" x="32" y="10400" width="16" height="16">
+   <properties>
+    <property name="movement" value="EM04"/>
+    <property name="spawn_add_to_level_ypos" type="int" value="200"/>
+    <property name="spawn_multi_count" type="int" value="16"/>
+    <property name="spawn_multi_delay" type="int" value="18"/>
+    <property name="spawn_screen_ypos" type="int" value="-48"/>
+   </properties>
+  </object>
+  <object id="6" type="ET01" gid="513" x="240" y="9980" width="16" height="16">
+   <properties>
+    <property name="movement" value="EM05"/>
+    <property name="spawn_add_to_level_ypos" type="int" value="200"/>
+    <property name="spawn_multi_count" type="int" value="16"/>
+    <property name="spawn_multi_delay" type="int" value="18"/>
+    <property name="spawn_screen_ypos" type="int" value="-24"/>
+   </properties>
+  </object>
+  <object id="7" type="ET01" gid="513" x="208" y="9980" width="16" height="16">
+   <properties>
+    <property name="movement" value="EM05"/>
+    <property name="spawn_add_to_level_ypos" type="int" value="200"/>
+    <property name="spawn_multi_count" type="int" value="16"/>
+    <property name="spawn_multi_delay" type="int" value="18"/>
+    <property name="spawn_screen_ypos" type="int" value="-48"/>
    </properties>
   </object>
  </objectgroup>
