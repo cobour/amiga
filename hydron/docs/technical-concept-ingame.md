@@ -79,9 +79,15 @@ IFF files for everything else must have 64-color palette that matches color 00-3
 
 ## Player upgrades (TODO)
 
-6 bitplanes (64 colors EHB mode). Color 00 is transparent, color 17 may NOT be used (interferes with copper color effect for panel). All colors must match full palette.
-Because upgrades will appear in every level, only the common parts of the palette may be used (color 00 transparent, colors 18-31 , EHB peeudo colors 50-63).
+6 bitplanes (64 colors EHB mode). Color 00 is transparent, colors 17 and 49 may NOT be used (interferes with copper color effect for panel). All colors must match full palette.
+Because upgrades will appear in every level, only the common parts of the palette may be used (color 00 transparent, colors 18-31 , EHB pseudo colors 50-63).
 
 ## All level specific bitplane assets (enemies, enemy bullets, backgrounds)
 
-6 bitplanes (64 colors EHB mode). Color 00 is transparent, color 17 may NOT be used (interferes with copper color effect for panel). All colors must match full palette.
+6 bitplanes (64 colors EHB mode). Color 00 is transparent, colors 17 and 49 may NOT be used (interferes with copper color effect for panel). All colors must match full palette.
+
+# How to organise sprite sheet for rotating enemies
+
+When using 32 rotation steps, organise them in two rows in the iff/png with 16 frames each. The rotation frames must be in counter-clockwise order.
+Frame 8 is straight up, frame 16 is straight left, frame 24 is straight down and frame 32 is straight right.
+So frames 1-7 are sub-steps between right and up, frames 9-15 are sub-steps between up and left, frames 17-23 are sub-steps between left and down and finally the frames 25-31 are sub-steps between down and right.
