@@ -15,10 +15,24 @@ class EnemyTypeSource extends AbstractSource {
 
 	private static final BinaryValueConverter BINARY_VALUE_CONVERTER = BinaryValueConverter.getInstance();
 
+	enum EnemyTypeLayer {
+		AIR(0), GROUND(1);
+
+		final int id;
+
+		private EnemyTypeLayer(int theId) {
+			this.id = theId;
+		}
+	}
+
 	private String bobtypeId;
 	private List<Integer> boundingBox;
 	private int hitpoints;
 	private int score;
+	private EnemyTypeLayer layer;
+	private boolean collidesWithPlayer;
+	private boolean collidesWithPlayerShot;
+	private boolean destroyable;
 
 	private byte[] rawdata;
 
@@ -62,6 +76,30 @@ class EnemyTypeSource extends AbstractSource {
 		} else {
 			throw new IllegalArgumentException("score not defined!");
 		}
+		//
+		if (parameter.containsKey("layer")) {
+			this.layer = EnemyTypeLayer.valueOf((String) parameter.get("layer"));
+		} else {
+			throw new IllegalArgumentException("layer not defined!");
+		}
+		//
+		if (parameter.containsKey("collidesWithPlayer")) {
+			this.collidesWithPlayer = ((Boolean) parameter.get("collidesWithPlayer")).booleanValue();
+		} else {
+			throw new IllegalArgumentException("collidesWithPlayer not defined!");
+		}
+		//
+		if (parameter.containsKey("collidesWithPlayerShot")) {
+			this.collidesWithPlayerShot = ((Boolean) parameter.get("collidesWithPlayerShot")).booleanValue();
+		} else {
+			throw new IllegalArgumentException("collidesWithPlayerShot not defined!");
+		}
+		//
+		if (parameter.containsKey("destroyable")) {
+			this.destroyable = ((Boolean) parameter.get("destroyable")).booleanValue();
+		} else {
+			throw new IllegalArgumentException("destroyable not defined!");
+		}
 	}
 
 	@Override
@@ -79,6 +117,10 @@ class EnemyTypeSource extends AbstractSource {
 		});
 		BINARY_VALUE_CONVERTER.writeWord(this.hitpoints, outputStream); // enemytype_hitpoints
 		BINARY_VALUE_CONVERTER.writeWordBCD(this.score, outputStream); // enemytype_score
+		BINARY_VALUE_CONVERTER.writeByte(this.layer.id, outputStream); // enemytype_layer
+		BINARY_VALUE_CONVERTER.writeByte(this.collidesWithPlayer ? 1 : 0, outputStream); // enemytype_collides_with_player
+		BINARY_VALUE_CONVERTER.writeByte(this.collidesWithPlayerShot ? 1 : 0, outputStream); // enemytype_collides_with_playershot
+		BINARY_VALUE_CONVERTER.writeByte(this.destroyable ? 1 : 0, outputStream); // enemytype_destroyable
 		//
 		this.rawdata = outputStream.toByteArray(); // length = enemytype_sizeof
 	}

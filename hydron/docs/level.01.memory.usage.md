@@ -29,11 +29,11 @@
 | EM04 | 1200 | ingame/level_0/topleft_flat_down_to_rightbottom.svg |
 | EM05 | 1200 | ingame/level_0/topright_flat_down_to_leftbottom.svg |
 | BT01 | 294 | .bobtype |
-| ET01 | 20 | .enemytype |
+| ET01 | 24 | .enemytype |
 | BT02 | 294 | .bobtype |
-| ET02 | 20 | .enemytype |
+| ET02 | 24 | .enemytype |
 | BT03 | 294 | .bobtype |
-| ET03 | 20 | .enemytype |
+| ET03 | 24 | .enemytype |
 | PASC | 60 | ingame/common/panel_score.png |
 | PAHI | 60 | ingame/common/panel_hiscore.png |
 | PALI | 40 | ingame/common/panel_lives.png |
@@ -59,8 +59,8 @@
 | description | size in bytes |
 | --- | --- |
 | stack | 16384 |
-| code | 26550 |
+| code | 26580 |
 | om struct | 7636 |
-| datafiles | 135574 |
-| total | 186144 |
-| free | 338144 |
+| datafiles | 135586 |
+| total | 186186 |
+| free | 338102 |

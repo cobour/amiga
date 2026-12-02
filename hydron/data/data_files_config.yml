@@ -188,6 +188,10 @@ targetFiles:
         bobtypeId: BT01
         hitpoints: 3
         score: 10
+        layer: AIR
+        collidesWithPlayer: true
+        collidesWithPlayerShot: true
+        destroyable: true
         boundingBox:
           - 4
           - 4
@@ -204,6 +208,10 @@ targetFiles:
         bobtypeId: BT02
         hitpoints: 2
         score: 5
+        layer: AIR
+        collidesWithPlayer: true
+        collidesWithPlayerShot: true
+        destroyable: true
         boundingBox:
           - 1
           - 1
@@ -220,6 +228,10 @@ targetFiles:
         bobtypeId: BT03
         hitpoints: 0
         score: 0
+        layer: GROUND
+        collidesWithPlayer: false
+        collidesWithPlayerShot: true
+        destroyable: false
         boundingBox:
           - 0
           - 0

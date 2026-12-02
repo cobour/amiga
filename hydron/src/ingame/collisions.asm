@@ -41,6 +41,9 @@ coll_player_enemies:
 .enemies_loop:
   cmp.w      #BobStatusActive,bob_status(a0)
   bne.s      .enemies_loop_next
+  move.l     enemy_enemytype_pointer(a0),a1
+  tst.b      enemytype_collides_with_player(a1)
+  beq.s      .enemies_loop_next                                         ; ground enemies do NOT collide with player
   lea.l      enemy_bounding_box(a0),a1
   move.w     (a1)+,d4
   cmp.w      d4,d2
@@ -105,6 +108,9 @@ coll_enemies_bullets:
 .enemies_loop:
   tst.w      bob_status(a0)
   blt.s      .enemies_loop_next
+  move.l     enemy_enemytype_pointer(a0),a1
+  tst.b      enemytype_collides_with_playershot(a1)
+  beq.s      .enemies_loop_next                                         ; enemyshots do NOT collide with playershots
   move.w     d7,-(sp)
   move.w     ig_om_coll_bullet_loop_counter(a4),d7
   tst.w      d7
@@ -207,6 +213,9 @@ coll_check_one_enemy:
 
   ifnd       UNITTEST
 
+; in:
+;   a0.l = pointer to enemy (see enemy_sizeof)
+;   a2.l = pointer to collision line struct (see coll_line_sizeof)
 .enemy_hit_by_bullet:
   move.l     (a2)+,a3                                                   ; get coll_line_bullet_pointer
   move.l     (a2)+,a1                                                   ; get coll_line_bullet_stack_pointer
@@ -248,6 +257,10 @@ coll_check_one_enemy:
 .not_in_fourth_slot:
 .bullet_removed:
 
+  move.l     enemy_enemytype_pointer(a0),a1
+  tst.b      enemytype_destroyable(a1)
+  beq.s      .not_destroyable                                           ; ground barriers are NOT destroyable
+
   ; reduce hitpoints of enemy and check if enemy is destroyed or not
   move.l     ig_player_bullet_bullettype_pointer(a3),a3
   move.w     ig_player_bullettype_damagepoints(a3),d0
@@ -255,6 +268,7 @@ coll_check_one_enemy:
   tst.w      enemy_hitpoints(a0)
   ble.s      .enemy_destroyed
 
+.not_destroyable:
   ; enemy still alive
   ; play sfx
   move.l     a0,-(sp)
