@@ -12,6 +12,7 @@ enemies_init:
   clr.l      enemy_enemytype_pointer(a0)
   clr.l      enemy_bounding_box(a0)
   clr.l      enemy_bounding_box+4(a0)
+  clr.w      enemy_var_block(a0)
   lea.l      enemy_sizeof(a0),a0
   dbf        d7,.init_structs_loop
 
@@ -120,6 +121,8 @@ enemies_spawn:
   move.w     enemytype_hitpoints(a0),enemy_hitpoints(a1)
   move.l     enemytype_bobtype_pointer(a0),bob_bobtype_pointer(a1)
   clr.l      enemy_move_next_step(a1)
+  clr.w      enemy_var_block(a1)
+  ; if movement table is present, initialize necessary fields
   move.l     df_tld_enm_movement(a2),a0
   cmp.l      d5,a0                                                    ; d5 = zero
   beq.s      .next_spawn_info
@@ -138,32 +141,53 @@ enemies_spawn:
   rts
 
 enemies_update:
-  bsr.s      enemies_spawn
-  bsr.s      enemies_move
-  rts
+  bsr        enemies_spawn
 
-enemies_move:
   ; move enemies
-  moveq.l    #0,d5
   lea.l      ig_om_enemies(a4),a0
   moveq.l    #EnemiesCount-1,d7
 .move_loop:
   cmp.w      #BobStatusActive,bob_status(a0)
   bne.s      .move_loop_next
-  move.l     enemy_move_next_step(a0),a1
-  cmp.l      d5,a1                                                    ; d5 = zero
-  beq.s      .move_loop_next
-  ; apply step
-  move.l     df_svgp_step_xpos_add(a1),d0
-  move.l     df_svgp_step_ypos_add(a1),d1
-  move.w     df_svgp_step_direction(a1),d2
-  move.l     bob_bobtype_pointer(a0),a3
-  move.w     bobtype_width_shift(a3),d3
-  lsl.w      d3,d2
-  add.l      d0,bob_xpos(a0)
-  add.l      d1,bob_ypos(a0)
-  move.w     d2,bob_anim_offset+2(a0)
-  ; update bounding box
+  move.l     enemy_enemytype_pointer(a0),a1
+
+  ; if scrolling is active and layer is GROUND, the move enemy down by one pixel
+  tst.b      ig_om_background_do_scroll(a4)
+  beq.s      .move_loop_end_of_ground_scroll_add
+  cmp.b      #EnemyLayerGround,enemytype_layer(a1)
+  bne.s      .move_loop_end_of_ground_scroll_add
+  add.w      #1,bob_ypos(a0)
+.move_loop_end_of_ground_scroll_add:
+
+  ; call movement subroutine
+  moveq.l    #0,d0
+  move.b     enemytype_movement(a1),d0
+  lsl.w      #3,d0                                                    ; every movement call takes 8 bytes (4 bytes bsr, 2 bytes bra.s and 2 bytes nop)
+  lea.l      .move_loop_call_subroutines(pc),a2
+  add.l      d0,a2
+  jmp        (a2)
+.move_loop_call_subroutines:
+  bsr        enemies_movement_none
+  bra.s      .move_loop_check_for_removal
+  nop
+  bsr        enemies_movement_flying_rotating
+  bra.s      .move_loop_check_for_removal
+  nop
+
+.move_loop_check_for_removal:
+  tst.b      d0 
+  beq.s      .move_loop_update_bounding_box
+  ; check if bob is no longer drawn, means it exited the visible screen, means it can be removed
+  move.w     bob_restore_1a+bob_restore_bltsize(a0),d0
+  swap       d0
+  move.w     bob_restore_2a+bob_restore_bltsize(a0),d0
+  tst.l      d0
+  bne.s      .move_loop_update_bounding_box
+  ; remove enemy/bob
+  bsr        bob_clear_quick
+
+.move_loop_update_bounding_box:
+  ; update bounding box for current enemy
   move.l     enemy_enemytype_pointer(a0),a2
   lea.l      enemytype_bounding_box(a2),a2
   move.w     (a2)+,d0
@@ -181,21 +205,7 @@ enemies_move:
   move.w     d1,(a2)+
   move.w     d2,(a2)+
   move.w     d3,(a2)
-  ; switch to next step (or stay at last step)
-  lea.l      df_svgp_step_sizeof(a1),a1
-  cmp.l      enemy_move_end_of_table(a0),a1
-  beq.s      .move_loop_end_of_table
-  move.l     a1,enemy_move_next_step(a0)
-  bra.s      .move_loop_next
-.move_loop_end_of_table:
-  ; check if bob is no longer drawn, means it exited the visible screen, means it can be removed
-  move.w     bob_restore_1a+bob_restore_bltsize(a0),d0
-  swap       d0
-  move.w     bob_restore_2a+bob_restore_bltsize(a0),d0
-  tst.l      d0
-  bne.s      .move_loop_next
-  ; remove enemy/bob
-  bsr        bob_clear_quick
+
 .move_loop_next:
   lea.l      enemy_sizeof(a0),a0
   dbf        d7,.move_loop
@@ -218,15 +228,33 @@ enemies_restore:
   rts
 
 enemies_draw:
+  ; draw GROUND enemies first
   lea.l      ig_om_enemies(a4),a0
   moveq.l    #EnemiesCount-1,d7
-.draw_loop:
+.draw_loop_ground:
   tst.w      bob_status(a0)
-  ble.s      .do_not_draw
+  ble.s      .do_not_draw_ground
+  move.l     enemy_enemytype_pointer(a0),a1
+  cmp.b      #EnemyLayerGround,enemytype_layer(a1)
+  bne.s      .do_not_draw_ground
   bsr        bob_draw
-.do_not_draw:
+.do_not_draw_ground:
   lea.l      enemy_sizeof(a0),a0
-  dbf        d7,.draw_loop
+  dbf        d7,.draw_loop_ground
+
+  ; draw AIR enemies second
+  lea.l      ig_om_enemies(a4),a0
+  moveq.l    #EnemiesCount-1,d7
+.draw_loop_air:
+  tst.w      bob_status(a0)
+  ble.s      .do_not_draw_air
+  move.l     enemy_enemytype_pointer(a0),a1
+  cmp.b      #EnemyLayerAir,enemytype_layer(a1)
+  bne.s      .do_not_draw_air
+  bsr        bob_draw
+.do_not_draw_air:
+  lea.l      enemy_sizeof(a0),a0
+  dbf        d7,.draw_loop_air
 
   move.l     chip_mem_ptr(pc),a5
   rts
@@ -247,6 +275,52 @@ enemies_fast_forward:
 
 .exit:
   move.l     a1,ig_om_enemies_spawn_data_pointer(a4)
+  rts
+
+; INTERNAL USE ONLY - MOVEMENT ROUTINES - must move enemy and set anim step
+
+; MUST NOT CHANGE: d7, a0, a4-a6
+; in:
+;   a0   - pointer to enemy struct
+;   a1   - pointer to enemytype struct
+; out:
+;   d0.l - boolean: check for removal? 
+
+enemies_movement_none:
+  clr.w      bob_anim_offset+2(a0)
+  lea.l      enemy_var_block(a0),a2
+  add.b      #1,enemy_mo_none_counter(a2)
+  cmp.b      #64,enemy_mo_none_counter(a2)
+  bgt.s      .may_be_removed
+  moveq.l    #0,d0
+  rts
+.may_be_removed:
+  moveq.l    #1,d0
+  rts
+
+enemies_movement_flying_rotating:
+  ; movement code for FLYING_ROTATING - BEGIN
+  ; apply step
+  move.l     enemy_move_next_step(a0),a2
+  move.l     df_svgp_step_xpos_add(a2),d0
+  move.l     df_svgp_step_ypos_add(a2),d1
+  move.w     df_svgp_step_direction(a2),d2
+  move.l     bob_bobtype_pointer(a0),a3
+  move.w     bobtype_width_shift(a3),d3
+  lsl.w      d3,d2
+  add.l      d0,bob_xpos(a0)
+  add.l      d1,bob_ypos(a0)
+  move.w     d2,bob_anim_offset+2(a0)
+  ; switch to next step (or stay at last step)
+  lea.l      df_svgp_step_sizeof(a2),a2
+  cmp.l      enemy_move_end_of_table(a0),a2
+  beq.s      .move_loop_end_of_table
+  move.l     a2,enemy_move_next_step(a0)
+  ; return boolean "check for removal?"
+  moveq.l    #0,d0                                                    ; enemy may NOT be removed
+  rts
+.move_loop_end_of_table:
+  moveq.l    #1,d0                                                    ; enemy may     be removed
   rts
 
   endif                                                               ; ifnd ENEMIES_ASM

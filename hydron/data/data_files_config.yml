@@ -192,6 +192,7 @@ targetFiles:
         collidesWithPlayer: true
         collidesWithPlayerShot: true
         destroyable: true
+        movement: FLYING_ROTATING
         boundingBox:
           - 4
           - 4
@@ -212,6 +213,7 @@ targetFiles:
         collidesWithPlayer: true
         collidesWithPlayerShot: true
         destroyable: true
+        movement: FLYING_ROTATING
         boundingBox:
           - 1
           - 1
@@ -232,6 +234,7 @@ targetFiles:
         collidesWithPlayer: false
         collidesWithPlayerShot: true
         destroyable: false
+        movement: NONE
         boundingBox:
           - 0
           - 0

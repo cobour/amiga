@@ -15,12 +15,24 @@ class EnemyTypeSource extends AbstractSource {
 
 	private static final BinaryValueConverter BINARY_VALUE_CONVERTER = BinaryValueConverter.getInstance();
 
+	// id must match EnemyLayer*
 	enum EnemyTypeLayer {
 		AIR(0), GROUND(1);
 
 		final int id;
 
 		private EnemyTypeLayer(int theId) {
+			this.id = theId;
+		}
+	}
+
+	// id must match EnemyMovement*
+	enum EnemyTypeMovement {
+		NONE(0), FLYING_ROTATING(1);
+
+		final int id;
+
+		private EnemyTypeMovement(int theId) {
 			this.id = theId;
 		}
 	}
@@ -33,6 +45,7 @@ class EnemyTypeSource extends AbstractSource {
 	private boolean collidesWithPlayer;
 	private boolean collidesWithPlayerShot;
 	private boolean destroyable;
+	private EnemyTypeMovement movement;
 
 	private byte[] rawdata;
 
@@ -100,6 +113,12 @@ class EnemyTypeSource extends AbstractSource {
 		} else {
 			throw new IllegalArgumentException("destroyable not defined!");
 		}
+		//
+		if (parameter.containsKey("movement")) {
+			this.movement = EnemyTypeMovement.valueOf((String) parameter.get("movement"));
+		} else {
+			throw new IllegalArgumentException("movement not defined!");
+		}
 	}
 
 	@Override
@@ -121,6 +140,8 @@ class EnemyTypeSource extends AbstractSource {
 		BINARY_VALUE_CONVERTER.writeByte(this.collidesWithPlayer ? 1 : 0, outputStream); // enemytype_collides_with_player
 		BINARY_VALUE_CONVERTER.writeByte(this.collidesWithPlayerShot ? 1 : 0, outputStream); // enemytype_collides_with_playershot
 		BINARY_VALUE_CONVERTER.writeByte(this.destroyable ? 1 : 0, outputStream); // enemytype_destroyable
+		BINARY_VALUE_CONVERTER.writeByte(this.movement.id, outputStream); // enemytype_movement
+		BINARY_VALUE_CONVERTER.writeByte(0, outputStream); // enemytype_dummy
 		//
 		this.rawdata = outputStream.toByteArray(); // length = enemytype_sizeof
 	}
