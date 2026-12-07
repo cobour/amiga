@@ -6,11 +6,6 @@ INGAME_COLLISIONS_ASM equ 1
   ifnd       UNITTEST
 
 coll_init:
-  ; init enemy being hit sfx
-  move.l     #"SEH0",d0
-  bsr        datafiles_get_pointer
-  lea.l      df_idx_metadata(a0),a0
-  move.l     a0,ig_om_coll_sfx_enemy_being_hit(a4)
   rts
 
 coll_player_enemies:
@@ -270,11 +265,6 @@ coll_check_one_enemy:
 
 .not_destroyable:
   ; enemy still alive
-  ; play sfx
-  move.l     a0,-(sp)
-  move.l     ig_om_coll_sfx_enemy_being_hit(a4),a0
-  bsr        _mt_playfx
-  move.l     (sp)+,a0
 
   ; trigger use of hit gfx for some frames
   move.b     #5,bob_show_hit_gfx(a0)

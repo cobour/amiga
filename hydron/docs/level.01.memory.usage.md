@@ -10,7 +10,6 @@
 | E03H | 768 | ingame/level_0/ShieldWall_32x_hit.png |
 | SBU0 | 8228 | ingame/common/player_bullets_0.wav |
 | IGCL | 2580 | ingame/common/ingame_copperlist.asm |
-| SEH0 | 536 | ingame/common/enemy_hit.wav |
 | SLEX | 5612 | ingame/common/explosion_30db.wav |
 | GLEX | 23040 | ingame/common/explosion_32.png |
 | GSEX | 5760 | ingame/common/explosion_16.png |
@@ -18,7 +17,7 @@
 # other mem data file(s)
 | ID | size in bytes | filename |
 | --- | --- | --- |
-| file index | 788 | |
+| file index | 762 | |
 | MODP | 8252 | ingame/level_0/vision.mod |
 | COLS | 64 | ingame/level_0/Hydron_Tiles.png |
 | TLS0 | 86016 | ingame/level_0/Hydron_Tiles.png |
@@ -51,16 +50,16 @@
 | --- | --- |
 | cpu vectors | 1024 |
 | cm struct | 172544 |
-| datafiles | 148826 |
-| total | 322394 |
-| free | 201894 |
+| datafiles | 148290 |
+| total | 321858 |
+| free | 202430 |
 
 ## other mem
 | description | size in bytes |
 | --- | --- |
 | stack | 16384 |
-| code | 26720 |
-| om struct | 7668 |
-| datafiles | 135612 |
-| total | 186384 |
-| free | 337904 |
+| code | 26684 |
+| om struct | 7664 |
+| datafiles | 135586 |
+| total | 186318 |
+| free | 337970 |
