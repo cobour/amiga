@@ -53,10 +53,10 @@ ig_start:
   bsr        coll_enemies_bullets
 
   bsr        player_and_weapon_draw
-  bsr        explosions_restore
   bsr        enemies_restore
-  bsr        explosions_draw
+  bsr        explosions_restore
   bsr        enemies_draw
+  bsr        explosions_draw                            ; explosions on top, because of ground enemies (would be drawn over the explosions, would look weird)
 
   ifd        RED_TIMING
   move.w     #$0f00,COLOR00(a6)                         ; end of preparation of next frame

@@ -26,6 +26,7 @@ bob_clear:
   clr.l      bob_ypos(a0)
   clr.l      bob_anim_offset(a0)
   clr.b      bob_show_hit_gfx(a0)
+  clr.b      bob_layer(a0)
   clr.l      bob_restore_1a+bob_restore_offset(a0)
   clr.w      bob_restore_1a+bob_restore_bltsize(a0)
   clr.w      bob_restore_1a+bob_restore_modulo(a0)
@@ -47,6 +48,7 @@ bob_clear:
 bob_clear_quick:
   move.w     #BobStatusInactive,bob_status(a0)
   clr.b      bob_show_hit_gfx(a0)
+  clr.b      bob_layer(a0)
   clr.w      bob_restore_1a+bob_restore_bltsize(a0)
   clr.w      bob_restore_2a+bob_restore_bltsize(a0)
   clr.w      bob_restore_1b+bob_restore_bltsize(a0)

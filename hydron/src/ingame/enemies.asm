@@ -120,6 +120,7 @@ enemies_spawn:
   move.l     a0,enemy_enemytype_pointer(a1)
   move.w     enemytype_hitpoints(a0),enemy_hitpoints(a1)
   move.l     enemytype_bobtype_pointer(a0),bob_bobtype_pointer(a1)
+  move.b     enemytype_layer(a0),bob_layer(a1)
   clr.l      enemy_move_next_step(a1)
   clr.w      enemy_var_block(a1)
   ; if movement table is present, initialize necessary fields
@@ -151,7 +152,7 @@ enemies_update:
   bne.s      .move_loop_next
   move.l     enemy_enemytype_pointer(a0),a1
 
-  ; if scrolling is active and layer is GROUND, the move enemy down by one pixel
+  ; if scrolling is active and layer is GROUND, move the enemy down by one pixel
   tst.b      ig_om_background_do_scroll(a4)
   beq.s      .move_loop_end_of_ground_scroll_add
   cmp.b      #EnemyLayerGround,enemytype_layer(a1)

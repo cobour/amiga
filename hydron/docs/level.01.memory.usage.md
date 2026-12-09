@@ -8,6 +8,8 @@
 | E02H | 6144 | ingame/level_0/GreenWing_16x_rotate_hit.png |
 | E03N | 1536 | ingame/level_0/ShieldWall_32x.png |
 | E03H | 768 | ingame/level_0/ShieldWall_32x_hit.png |
+| E04N | 1536 | ingame/level_0/Dome_Shooter_32x.png |
+| E04H | 768 | ingame/level_0/Dome_Shooter_32x_hit.png |
 | SBU0 | 8228 | ingame/common/player_bullets_0.wav |
 | IGCL | 2580 | ingame/common/ingame_copperlist.asm |
 | SLEX | 5612 | ingame/common/explosion_30db.wav |
@@ -17,11 +19,11 @@
 # other mem data file(s)
 | ID | size in bytes | filename |
 | --- | --- | --- |
-| file index | 762 | |
+| file index | 838 | |
 | MODP | 8252 | ingame/level_0/vision.mod |
 | COLS | 64 | ingame/level_0/Hydron_Tiles.png |
 | TLS0 | 86016 | ingame/level_0/Hydron_Tiles.png |
-| MAPT | 27780 | ingame/level_0/MAP_001.tmx |
+| MAPT | 28200 | ingame/level_0/MAP_001.tmx |
 | EM01 | 1000 | ingame/level_0/simple_topleft_to_downright.svg |
 | EM02 | 1600 | ingame/level_0/simple_multiple_paths.svg |
 | EM03 | 3000 | ingame/level_0/little_loop.svg |
@@ -33,6 +35,8 @@
 | ET02 | 26 | .enemytype |
 | BT03 | 294 | .bobtype |
 | ET03 | 26 | .enemytype |
+| BT04 | 294 | .bobtype |
+| ET04 | 26 | .enemytype |
 | PASC | 60 | ingame/common/panel_score.png |
 | PAHI | 60 | ingame/common/panel_hiscore.png |
 | PALI | 40 | ingame/common/panel_lives.png |
@@ -50,16 +54,16 @@
 | --- | --- |
 | cpu vectors | 1024 |
 | cm struct | 172544 |
-| datafiles | 148290 |
-| total | 321858 |
-| free | 202430 |
+| datafiles | 150594 |
+| total | 324162 |
+| free | 200126 |
 
 ## other mem
 | description | size in bytes |
 | --- | --- |
 | stack | 16384 |
-| code | 26684 |
+| code | 26736 |
 | om struct | 7664 |
-| datafiles | 135586 |
-| total | 186318 |
-| free | 337970 |
+| datafiles | 136402 |
+| total | 187186 |
+| free | 337102 |

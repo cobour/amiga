@@ -6,6 +6,7 @@ ENEMIES_I                   equ 1
 
 EnemiesCount                equ 16                                           ; max enemies
 
+; corresponds to BobLayer*
 EnemyLayerAir               equ 0
 EnemyLayerGround            equ 1
 

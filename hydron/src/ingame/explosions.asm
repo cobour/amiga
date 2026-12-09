@@ -85,6 +85,14 @@ explosions_update:
   move.b     #2,explosion_current_frame_delay_counter(a0)
 .anim_end_not_reached:
 
+  ; if scrolling is active and layer is GROUND, move the explosion down by one pixel
+  tst.b      ig_om_background_do_scroll(a4)
+  beq.s      .end_of_ground_scroll_add
+  cmp.b      #BobLayerGround,bob_layer(a0)
+  bne.s      .end_of_ground_scroll_add
+  add.w      #1,bob_ypos(a0)
+.end_of_ground_scroll_add:
+
 .loop_next:
   lea.l      explosion_sizeof(a0),a0
   dbf        d7,.loop
@@ -123,8 +131,9 @@ explosions_draw:
 ; in:
 ;   d0.w - xpos
 ;   d1.w - ypos
+;   d2.b - layer (see BobLayer*)
 explosions_new_large:
-  movem.l    a0/d2/d7,-(sp)
+  movem.l    a0/d3/d7,-(sp)
 
   ; play sfx
   movem.w    d0-d1,-(sp)
@@ -134,30 +143,32 @@ explosions_new_large:
 
   ; find anim slot
   bsr        explosions_new
-  moveq.l    #0,d2
-  cmp.l      d2,a0
+  moveq.l    #0,d3
+  cmp.l      d3,a0
   beq.s      .exit
 
   ; init vars
   move.w     #BobStatusActive,bob_status(a0)
+  move.b     d2,bob_layer(a0)
   move.b     #2,explosion_frame_delay(a0)
   move.b     #2,explosion_current_frame_delay_counter(a0)
   move.w     #56,explosion_max_anim_step_offset(a0)
   move.w     #4,explosion_anim_step_add(a0)
-  move.l     d2,bob_anim_offset(a0)                                                 ; d2 = still zero
+  move.l     d3,bob_anim_offset(a0)                                                 ; d3 = still zero
   move.l     ig_om_explosions_bobtype_large(a4),bob_bobtype_pointer(a0)
   move.w     d0,bob_xpos(a0)                                                        ; fraction is irrelevant because explosion does not move
   move.w     d1,bob_ypos(a0)                                                        ; fraction is irrelevant because explosion does not move
 
 .exit:
-  movem.l    (sp)+,a0/d2/d7
+  movem.l    (sp)+,a0/d3/d7
   rts
 
 ; in:
 ;   d0.w - xpos
 ;   d1.w - ypos
+;   d2.b - layer (see BobLayer*)
 explosions_new_small:
-  movem.l    a0/d2/d7,-(sp)
+  movem.l    a0/d3/d7,-(sp)
 
   ; play sfx
   movem.w    d0-d1,-(sp)
@@ -167,23 +178,24 @@ explosions_new_small:
 
   ; find anim slot
   bsr        explosions_new
-  moveq.l    #0,d2
-  cmp.l      d2,a0
+  moveq.l    #0,d3
+  cmp.l      d3,a0
   beq.s      .exit
 
   ; init vars
   move.w     #BobStatusActive,bob_status(a0)
+  move.b     d2,bob_layer(a0)
   move.b     #2,explosion_frame_delay(a0)
   move.b     #2,explosion_current_frame_delay_counter(a0)
   move.w     #28,explosion_max_anim_step_offset(a0)
   move.w     #2,explosion_anim_step_add(a0)
-  move.l     d2,bob_anim_offset(a0)                                                 ; d2 = still zero
+  move.l     d3,bob_anim_offset(a0)                                                 ; d3 = still zero
   move.l     ig_om_explosions_bobtype_small(a4),bob_bobtype_pointer(a0)
   move.w     d0,bob_xpos(a0)                                                        ; fraction is irrelevant because explosion does not move
   move.w     d1,bob_ypos(a0)                                                        ; fraction is irrelevant because explosion does not move
 
 .exit:
-  movem.l    (sp)+,a0/d2/d7
+  movem.l    (sp)+,a0/d3/d7
   rts
 
 ; in:
@@ -205,6 +217,7 @@ explosions_new_for_enemy:
   sub.w      #32,d1
   lsr.w      #1,d1
   add.w      bob_ypos(a0),d1
+  move.b     bob_layer(a0),d2
   bsr        explosions_new_large
   bra.s      .exit
 
@@ -215,6 +228,7 @@ explosions_new_for_enemy:
   sub.w      #16,d1
   lsr.w      #1,d1
   add.w      bob_ypos(a0),d1
+  move.b     bob_layer(a0),d2
   bsr        explosions_new_small
 
 .exit:

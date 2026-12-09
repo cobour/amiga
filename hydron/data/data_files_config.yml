@@ -79,6 +79,15 @@ targetFiles:
         flattenedTileFormat: 32x32
         colorsLimit: 64
         withMask: false
+      - filename: ingame/level_0/Dome_Shooter_32x.png
+        id: E04N
+        flattenedTileFormat: 32x32
+        colorsLimit: 64
+      - filename: ingame/level_0/Dome_Shooter_32x_hit.png
+        id: E04H
+        flattenedTileFormat: 32x32
+        colorsLimit: 64
+        withMask: false
 
   - filename: F100
     description: ingame_other_common
@@ -236,6 +245,27 @@ targetFiles:
           - 0
           - 31
           - 31
+      - filename: .bobtype
+        id: BT04
+        gfxId: E04N
+        gfxHitId: E04H
+        width: 32
+        height: 32
+      - filename: .enemytype
+        id: ET04
+        bobtypeId: BT04
+        hitpoints: 12
+        score: 25
+        layer: GROUND
+        collidesWithPlayer: false
+        collidesWithPlayerShot: true
+        destroyable: true
+        movement: NONE
+        boundingBox:
+          - 1
+          - 1
+          - 30
+          - 30
 
 diskimageFiles:
   - filename: Hydron.adf

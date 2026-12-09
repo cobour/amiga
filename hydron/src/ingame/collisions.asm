@@ -78,6 +78,7 @@ coll_player_enemies:
   move.w     ig_om_player_xpos(a4),d0
   move.w     ig_om_player_ypos(a4),d1
   sub.w      #(32-PlayerShipHeight)/2,d1
+  move.b     #BobLayerAir,d2
   bsr        explosions_new_large
 
   ; decrement lives counter and check for game over

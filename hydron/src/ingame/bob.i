@@ -12,6 +12,10 @@ BobStatusInactive    equ -1
 BobStatusRestoreOnly equ 0
 BobStatusActive      equ 1
 
+; corresponds to EnemyLayer*
+BobLayerAir          equ 0
+BobLayerGround       equ 1
+
                            rsreset
 bob_restore_offset:        rs.l       1                     ; offset for restore
 bob_restore_bltsize:       rs.w       1                     ; bltsize for restore
@@ -44,7 +48,7 @@ bob_xpos:                  rs.l       1                     ; xpos in screen coo
 bob_ypos:                  rs.l       1                     ; ypos in screen coordinates as fixed-point
 bob_anim_offset:           rs.l       1                     ; offset in gfx (and mask) data for current anim step)
 bob_show_hit_gfx:          rs.b       1                     ; 0 = normal gfx, >0 hit gfx
-bob_dummy_byte:            rs.b       1
+bob_layer:                 rs.b       1                     ; see BobLayer*
 bob_restore_1a:            rs.b       bob_restore_sizeof    ; restore-struct for current blit (all or first part if split)
 bob_restore_1b:            rs.b       bob_restore_sizeof    ; restore-struct fur corrent blit (second part if split)
 bob_restore_2a:            rs.b       bob_restore_sizeof    ; restore-struct for current restore (all or first part if split)
