@@ -155,7 +155,7 @@ enemies_update:
   ; if scrolling is active and layer is GROUND, move the enemy down by one pixel
   tst.b      ig_om_background_do_scroll(a4)
   beq.s      .move_loop_end_of_ground_scroll_add
-  cmp.b      #EnemyLayerGround,enemytype_layer(a1)
+  cmp.b      #EnemyLayerGround,bob_layer(a0)
   bne.s      .move_loop_end_of_ground_scroll_add
   add.w      #1,bob_ypos(a0)
 .move_loop_end_of_ground_scroll_add:
@@ -228,29 +228,29 @@ enemies_restore:
   dbf        d7,.restore_loop
   rts
 
-enemies_draw:
-  ; draw GROUND enemies first
+enemies_ground_draw:
   lea.l      ig_om_enemies(a4),a0
   moveq.l    #EnemiesCount-1,d7
 .draw_loop_ground:
   tst.w      bob_status(a0)
   ble.s      .do_not_draw_ground
-  move.l     enemy_enemytype_pointer(a0),a1
-  cmp.b      #EnemyLayerGround,enemytype_layer(a1)
+  cmp.b      #EnemyLayerGround,bob_layer(a0)
   bne.s      .do_not_draw_ground
   bsr        bob_draw
 .do_not_draw_ground:
   lea.l      enemy_sizeof(a0),a0
   dbf        d7,.draw_loop_ground
 
-  ; draw AIR enemies second
+  move.l     chip_mem_ptr(pc),a5
+  rts
+
+enemies_air_draw:
   lea.l      ig_om_enemies(a4),a0
   moveq.l    #EnemiesCount-1,d7
 .draw_loop_air:
   tst.w      bob_status(a0)
   ble.s      .do_not_draw_air
-  move.l     enemy_enemytype_pointer(a0),a1
-  cmp.b      #EnemyLayerAir,enemytype_layer(a1)
+  cmp.b      #EnemyLayerAir,bob_layer(a0)
   bne.s      .do_not_draw_air
   bsr        bob_draw
 .do_not_draw_air:

@@ -114,12 +114,30 @@ explosions_restore:
   dbf        d7,.restore_loop
   rts
 
-explosions_draw:
+explosions_ground_draw:
   lea.l      ig_om_explosions_anims(a4),a0
   moveq.l    #ExplosionsCount-1,d7
 .draw_loop:
   tst.w      bob_status(a0)
   ble.s      .do_not_draw
+  cmp.b      #BobLayerGround,bob_layer(a0)
+  bne.s      .do_not_draw
+  bsr        bob_draw
+.do_not_draw:
+  lea.l      explosion_sizeof(a0),a0
+  dbf        d7,.draw_loop
+
+  move.l     chip_mem_ptr(pc),a5
+  rts
+
+explosions_air_draw:
+  lea.l      ig_om_explosions_anims(a4),a0
+  moveq.l    #ExplosionsCount-1,d7
+.draw_loop:
+  tst.w      bob_status(a0)
+  ble.s      .do_not_draw
+  cmp.b      #BobLayerAir,bob_layer(a0)
+  bne.s      .do_not_draw
   bsr        bob_draw
 .do_not_draw:
   lea.l      explosion_sizeof(a0),a0
