@@ -69,6 +69,10 @@ coll_player_enemies:
   dc.w       7,1,25,20                                                  ; hard right
 
 .coll_player_was_hit:
+
+  ifd        PLAYER_INVULNERABLE
+  bra.s      .no_game_over
+  endif
   ; update player status
   move.b     #PlayerStatusNoHit,ig_om_player_status(a4)
   move.b     #PlayerNoHitCountdown,ig_om_player_no_hit_countdown(a4)
@@ -93,8 +97,6 @@ coll_player_enemies:
   bgt.s      .no_game_over
   move.b     #50,ig_om_trigger_fade_out_countdown(a4)
 .no_game_over:
-
-  ; later maybe: fade out everything but the panel, reset to respawn position, fade in again
 
   rts
 

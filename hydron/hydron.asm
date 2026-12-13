@@ -3,6 +3,7 @@
   include    "../common/src/system/screen.i"
 
 ;RED_TIMING equ 1                                       ; show end of frame preparation as red COLOR00
+;PLAYER_INVULNERABLE equ 1                              ; player can not be hit
 
 main_code_start:
 
