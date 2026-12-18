@@ -99,38 +99,7 @@ enemies_spawn:
   move.l     df_tld_enm_level_ypos(a2),d0
   cmp.l      ig_om_background_level_ypos(a4),d0
   blt.s      .no_more_spawns
-
-  ; find empty spot
-  lea.l      ig_om_enemies(a4),a1
-  moveq.l    #EnemiesCount-1,d7
-  moveq.l    #-1,d0
-.find_empty_spot_loop:
-  cmp.w      bob_status(a1),d0
-  beq.s      .add_enemy
-  lea.l      enemy_sizeof(a1),a1
-  dbf        d7,.find_empty_spot_loop
-  ; no empty spot found
-  bra.s      .no_more_spawns
-
-.add_enemy:
-  move.w     #BobStatusActive,bob_status(a1)
-  move.l     df_tld_enm_xpos(a2),bob_xpos(a1)
-  move.l     df_tld_enm_ypos(a2),bob_ypos(a1)
-  move.l     df_tld_enm_enemytype(a2),a0
-  move.l     a0,enemy_enemytype_pointer(a1)
-  move.w     enemytype_hitpoints(a0),enemy_hitpoints(a1)
-  move.l     enemytype_bobtype_pointer(a0),bob_bobtype_pointer(a1)
-  move.b     enemytype_layer(a0),bob_layer(a1)
-  clr.l      enemy_move_next_step(a1)
-  clr.w      enemy_var_block(a1)
-  ; if movement table is present, initialize necessary fields
-  move.l     df_tld_enm_movement(a2),a0
-  cmp.l      d5,a0                                                    ; d5 = zero
-  beq.s      .next_spawn_info
-  move.l     df_idx_ptr_rawdata(a0),a3
-  move.l     a3,enemy_move_next_step(a1)
-  add.l      df_idx_metadata+df_svgp_size(a0),a3
-  move.l     a3,enemy_move_end_of_table(a1)
+  bsr.s      enemies_spawn_one
 
 .next_spawn_info:
   lea.l      df_tld_enm_sizeof(a2),a2
@@ -141,6 +110,45 @@ enemies_spawn:
   move.l     a2,ig_om_enemies_spawn_data_pointer(a4)
   rts
 
+; in:
+;   a2 - pointer to spawn info struct (see df_tld_enm_sizeof)
+enemies_spawn_one:
+  ; find empty spot
+  lea.l      ig_om_enemies(a4),a1
+  moveq.l    #EnemiesCount-1,d7
+  moveq.l    #-1,d0
+.find_empty_spot_loop:
+  cmp.w      bob_status(a1),d0
+  beq.s      .add_enemy
+  lea.l      enemy_sizeof(a1),a1
+  dbf        d7,.find_empty_spot_loop
+  ; no empty spot found
+  bra.s      .exit
+
+.add_enemy:
+  move.w     #BobStatusActive,bob_status(a1)
+  move.l     df_tld_enm_xpos(a2),bob_xpos(a1)
+  move.l     df_tld_enm_ypos(a2),bob_ypos(a1)
+  move.l     df_tld_enm_enemytype(a2),a0
+  move.l     a0,enemy_enemytype_pointer(a1)
+  move.w     enemytype_hitpoints(a0),enemy_hitpoints(a1)
+  move.l     enemytype_bobtype_pointer(a0),bob_bobtype_pointer(a1)
+  move.b     enemytype_layer(a0),bob_layer(a1)
+  clr.w      bob_anim_offset+2(a1)
+  clr.l      enemy_move_next_step(a1)
+  clr.w      enemy_framecounter(a1)
+  clr.w      enemy_var_block(a1)
+  ; if movement table is present, initialize necessary fields
+  move.l     df_tld_enm_movement(a2),a0
+  cmp.l      d5,a0                                                    ; d5 = zero
+  beq.s      .exit
+  move.l     df_idx_ptr_rawdata(a0),a3
+  move.l     a3,enemy_move_next_step(a1)
+  add.l      df_idx_metadata+df_svgp_size(a0),a3
+  move.l     a3,enemy_move_end_of_table(a1)
+.exit:
+  rts
+
 enemies_update:
   bsr        enemies_spawn
 
@@ -149,7 +157,8 @@ enemies_update:
   moveq.l    #EnemiesCount-1,d7
 .move_loop:
   cmp.w      #BobStatusActive,bob_status(a0)
-  bne.s      .move_loop_next
+  bne        .move_loop_next
+  add.w      #1,enemy_framecounter(a0)
   move.l     enemy_enemytype_pointer(a0),a1
 
   ; if scrolling is active and layer is GROUND, move the enemy down by one pixel
@@ -172,6 +181,9 @@ enemies_update:
   bra.s      .move_loop_check_for_removal
   nop
   bsr        enemies_movement_flying_rotating
+  bra.s      .move_loop_check_for_removal
+  nop
+  bsr        enemies_movement_flying_animloop
   bra.s      .move_loop_check_for_removal
   nop
 
@@ -289,9 +301,7 @@ enemies_fast_forward:
 
 enemies_movement_none:
   clr.w      bob_anim_offset+2(a0)
-  lea.l      enemy_var_block(a0),a2
-  add.b      #1,enemy_mo_none_counter(a2)
-  cmp.b      #64,enemy_mo_none_counter(a2)
+  cmp.w      #64,enemy_framecounter(a0)
   bgt.s      .may_be_removed
   moveq.l    #0,d0
   rts
@@ -300,7 +310,6 @@ enemies_movement_none:
   rts
 
 enemies_movement_flying_rotating:
-  ; movement code for FLYING_ROTATING - BEGIN
   ; apply step
   move.l     enemy_move_next_step(a0),a2
   move.l     df_svgp_step_xpos_add(a2),d0
@@ -321,6 +330,57 @@ enemies_movement_flying_rotating:
   moveq.l    #0,d0                                                    ; enemy may NOT be removed
   rts
 .move_loop_end_of_table:
+  cmp.w      #8,enemy_framecounter(a0)                                ; for very short tables (enemy shots) check for at least 8 frames on-screen
+  bgt.s      .may_be_removed
+  moveq.l    #0,d0
+  rts
+.may_be_removed:
+  moveq.l    #1,d0                                                    ; enemy may     be removed
+  rts
+
+enemies_movement_flying_animloop:
+  ; cycle through anim frames
+  ; check delay (aka is new frame necessary?)
+  lea.l      enemy_var_block(a0),a3
+  move.l     enemy_enemytype_pointer(a0),a2
+  move.b     enemy_mo_flyal_switch_counter(a3),d0
+  add.b      #1,d0
+  cmp.b      enemytype_animloop_delay(a2),d0
+  bge.s      .new_anim_frame
+  move.b     d0,enemy_mo_flyal_switch_counter(a3)
+  bra.s      .end_of_animloop
+.new_anim_frame:
+  ; new anim frame must be set
+  clr.b      enemy_mo_flyal_switch_counter(a3)
+  move.w     bob_anim_offset+2(a0),d0
+  add.w      enemytype_animloop_add(a2),d0
+  cmp.w      enemytype_animloop_end(a2),d0
+  blt.s      .end_of_anim_not_reached
+  moveq.l    #0,d0
+.end_of_anim_not_reached:
+  move.w     d0,bob_anim_offset+2(a0)
+.end_of_animloop:
+
+  ; apply step
+  move.l     enemy_move_next_step(a0),a2
+  move.l     df_svgp_step_xpos_add(a2),d0
+  move.l     df_svgp_step_ypos_add(a2),d1
+  add.l      d0,bob_xpos(a0)
+  add.l      d1,bob_ypos(a0)
+  ; switch to next step (or stay at last step)
+  lea.l      df_svgp_step_sizeof(a2),a2
+  cmp.l      enemy_move_end_of_table(a0),a2
+  beq.s      .move_loop_end_of_table
+  move.l     a2,enemy_move_next_step(a0)
+  ; return boolean "check for removal?"
+  moveq.l    #0,d0                                                    ; enemy may NOT be removed
+  rts
+.move_loop_end_of_table:
+  cmp.w      #8,enemy_framecounter(a0)                                ; for very short tables (enemy shots) check for at least 8 frames on-screen
+  bgt.s      .may_be_removed
+  moveq.l    #0,d0
+  rts
+.may_be_removed:
   moveq.l    #1,d0                                                    ; enemy may     be removed
   rts
 

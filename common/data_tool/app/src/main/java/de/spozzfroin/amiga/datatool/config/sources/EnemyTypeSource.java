@@ -28,7 +28,7 @@ class EnemyTypeSource extends AbstractSource {
 
 	// id must match EnemyMovement*
 	enum EnemyTypeMovement {
-		NONE(0), FLYING_ROTATING(1);
+		NONE(0), FLYING_ROTATING(1), FLYING_ANIMLOOP(2);
 
 		final int id;
 
@@ -46,6 +46,7 @@ class EnemyTypeSource extends AbstractSource {
 	private boolean collidesWithPlayerShot;
 	private boolean destroyable;
 	private EnemyTypeMovement movement;
+	private int animloopDelay;
 
 	private byte[] rawdata;
 
@@ -119,6 +120,12 @@ class EnemyTypeSource extends AbstractSource {
 		} else {
 			throw new IllegalArgumentException("movement not defined!");
 		}
+		//
+		if (parameter.containsKey("animloopDelay")) {
+			this.animloopDelay = (int) parameter.get("animloopDelay");
+		} else {
+			this.animloopDelay = -1; // optional parameter
+		}
 	}
 
 	@Override
@@ -141,7 +148,24 @@ class EnemyTypeSource extends AbstractSource {
 		BINARY_VALUE_CONVERTER.writeByte(this.collidesWithPlayerShot ? 1 : 0, outputStream); // enemytype_collides_with_playershot
 		BINARY_VALUE_CONVERTER.writeByte(this.destroyable ? 1 : 0, outputStream); // enemytype_destroyable
 		BINARY_VALUE_CONVERTER.writeByte(this.movement.id, outputStream); // enemytype_movement
-		BINARY_VALUE_CONVERTER.writeByte(0, outputStream); // enemytype_dummy
+		if (this.movement == EnemyTypeMovement.FLYING_ANIMLOOP) {
+			if (this.animloopDelay < 1) {
+				throw new IllegalArgumentException("invalid value for animloopDelay!");
+
+			}
+			var bobType = (BobTypeSource) this.getParent().getSource(this.bobtypeId).get();
+			var bobTypeGfx = (GfxSource) this.getParent().getSource(bobType.getGfxId()).get();
+			var widthOfOneFrameInBytes = bobType.getWidth() / 8;
+			var numberOfAnimFrames = bobTypeGfx.getWidth() / bobType.getWidth();
+			BINARY_VALUE_CONVERTER.writeByte(this.animloopDelay, outputStream); // enemytype_animloop_delay
+			BINARY_VALUE_CONVERTER.writeWord(widthOfOneFrameInBytes, outputStream); // enemytype_animloop_add
+			BINARY_VALUE_CONVERTER.writeWord(widthOfOneFrameInBytes * numberOfAnimFrames, outputStream); // enemytype_animloop_end
+
+		} else {
+			BINARY_VALUE_CONVERTER.writeByte(0, outputStream); // enemytype_animloop_delay
+			BINARY_VALUE_CONVERTER.writeWord(0, outputStream); // enemytype_animloop_add
+			BINARY_VALUE_CONVERTER.writeWord(0, outputStream); // enemytype_animloop_end
+		}
 		//
 		this.rawdata = outputStream.toByteArray(); // length = enemytype_sizeof
 	}

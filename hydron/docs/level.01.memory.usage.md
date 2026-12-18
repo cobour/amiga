@@ -10,6 +10,7 @@
 | E03H | 768 | ingame/level_0/ShieldWall_32x_hit.png |
 | E04N | 1536 | ingame/level_0/Dome_Shooter_32x.png |
 | E04H | 768 | ingame/level_0/Dome_Shooter_32x_hit.png |
+| E05N | 240 | ingame/level_0/EnemyShot_5x_PLACEHOLDER.png |
 | SBU0 | 8228 | ingame/common/player_bullets_0.wav |
 | IGCL | 2580 | ingame/common/ingame_copperlist.asm |
 | SLEX | 5612 | ingame/common/explosion_30db.wav |
@@ -19,7 +20,7 @@
 # other mem data file(s)
 | ID | size in bytes | filename |
 | --- | --- | --- |
-| file index | 838 | |
+| file index | 1210 | |
 | MODP | 8252 | ingame/level_0/vision.mod |
 | COLS | 64 | ingame/level_0/Hydron_Tiles.png |
 | TLS0 | 86016 | ingame/level_0/Hydron_Tiles.png |
@@ -29,14 +30,32 @@
 | EM03 | 3000 | ingame/level_0/little_loop.svg |
 | EM04 | 1200 | ingame/level_0/topleft_flat_down_to_rightbottom.svg |
 | EM05 | 1200 | ingame/level_0/topright_flat_down_to_leftbottom.svg |
+| ES00 | 10 | ingame/level_0/enemy_shot_dir00.svg |
+| ES01 | 10 | ingame/level_0/enemy_shot_dir01.svg |
+| ES02 | 10 | ingame/level_0/enemy_shot_dir02.svg |
+| ES03 | 10 | ingame/level_0/enemy_shot_dir03.svg |
+| ES04 | 10 | ingame/level_0/enemy_shot_dir04.svg |
+| ES05 | 10 | ingame/level_0/enemy_shot_dir05.svg |
+| ES06 | 10 | ingame/level_0/enemy_shot_dir06.svg |
+| ES07 | 10 | ingame/level_0/enemy_shot_dir07.svg |
+| ES08 | 10 | ingame/level_0/enemy_shot_dir08.svg |
+| ES09 | 10 | ingame/level_0/enemy_shot_dir09.svg |
+| ES10 | 10 | ingame/level_0/enemy_shot_dir10.svg |
+| ES11 | 10 | ingame/level_0/enemy_shot_dir11.svg |
+| ES12 | 10 | ingame/level_0/enemy_shot_dir12.svg |
+| ES13 | 10 | ingame/level_0/enemy_shot_dir13.svg |
+| ES14 | 10 | ingame/level_0/enemy_shot_dir14.svg |
+| ES15 | 10 | ingame/level_0/enemy_shot_dir15.svg |
 | BT01 | 294 | .bobtype |
-| ET01 | 26 | .enemytype |
+| ET01 | 30 | .enemytype |
 | BT02 | 294 | .bobtype |
-| ET02 | 26 | .enemytype |
+| ET02 | 30 | .enemytype |
 | BT03 | 294 | .bobtype |
-| ET03 | 26 | .enemytype |
+| ET03 | 30 | .enemytype |
 | BT04 | 294 | .bobtype |
-| ET04 | 26 | .enemytype |
+| ET04 | 30 | .enemytype |
+| BT05 | 294 | .bobtype |
+| ET05 | 30 | .enemytype |
 | PASC | 60 | ingame/common/panel_score.png |
 | PAHI | 60 | ingame/common/panel_hiscore.png |
 | PALI | 40 | ingame/common/panel_lives.png |
@@ -54,16 +73,16 @@
 | --- | --- |
 | cpu vectors | 1024 |
 | cm struct | 172544 |
-| datafiles | 150594 |
-| total | 324162 |
-| free | 200126 |
+| datafiles | 150834 |
+| total | 324402 |
+| free | 199886 |
 
 ## other mem
 | description | size in bytes |
 | --- | --- |
 | stack | 16384 |
-| code | 26786 |
-| om struct | 7664 |
-| datafiles | 136402 |
-| total | 187236 |
-| free | 337052 |
+| code | 27044 |
+| om struct | 7696 |
+| datafiles | 137274 |
+| total | 188398 |
+| free | 335890 |

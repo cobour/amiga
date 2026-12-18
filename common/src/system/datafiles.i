@@ -41,11 +41,11 @@ df_cols_sizeof:          rs.b       0
 
 ; TiledSource enemy spawn info metadata
                          rsreset
-df_tld_enm_enemytype:    rs.l       1              ; enemytype to spawn (should be overwritten with pointer to enemytype-struct during init)
+df_tld_enm_enemytype:    rs.l       1              ; enemytype to spawn (must be overwritten with pointer to enemytype-struct during init)
 df_tld_enm_xpos:         rs.l       1              ; spawn xpos in screen-coordinates as fixed-point value
 df_tld_enm_ypos:         rs.l       1              ; spawn ypos in screen-coordinates as fixed-point value
 df_tld_enm_level_ypos:   rs.l       1              ; ypos of level in level-coordinates that triggers the spawn
-df_tld_enm_movement:     rs.l       1              ; id of movement, must e replaced with pointer to actual movement data in memory
+df_tld_enm_movement:     rs.l       1              ; id of movement, must be replaced with pointer to actual movement data in memory
 df_tld_enm_sizeof:       rs.b       0
 
 ; TiledSource metadata

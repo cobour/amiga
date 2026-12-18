@@ -12,7 +12,6 @@ mainCodeIncludeFilename: ../main_code.i
 
 # filenames of source files are relative to sourceFolder
 targetFiles:
-
   - filename: C000
     description: main_code_file
     memoryType: OTHER
@@ -29,7 +28,7 @@ targetFiles:
     description: ingame_chip_common
     memoryType: CHIP
     sources:
-      - filename: ingame/common/player_bullets_0.wav      # volume amplified to 20db
+      - filename: ingame/common/player_bullets_0.wav # volume amplified to 20db
         id: SBU0
         volume: 64
         priority: 32
@@ -49,7 +48,7 @@ targetFiles:
   - filename: F001
     description: ingame_chip_level_0
     memoryType: CHIP
-    sources:      
+    sources:
       - filename: ingame/level_0/vision.mod
         id: MODS # MUST be the same in all levels
       - filename: ingame/level_0/Moon_Enemy32xrotate_02b_FIX.png
@@ -72,22 +71,21 @@ targetFiles:
         withMask: false
       - filename: ingame/level_0/ShieldWall_32x.png
         id: E03N
-        flattenedTileFormat: 32x32
         colorsLimit: 64
       - filename: ingame/level_0/ShieldWall_32x_hit.png
         id: E03H
-        flattenedTileFormat: 32x32
         colorsLimit: 64
         withMask: false
       - filename: ingame/level_0/Dome_Shooter_32x.png
         id: E04N
-        flattenedTileFormat: 32x32
         colorsLimit: 64
       - filename: ingame/level_0/Dome_Shooter_32x_hit.png
         id: E04H
-        flattenedTileFormat: 32x32
         colorsLimit: 64
         withMask: false
+      - filename: ingame/level_0/EnemyShot_5x_PLACEHOLDER.png
+        id: E05N
+        colorsLimit: 64
 
   - filename: F100
     description: ingame_other_common
@@ -182,6 +180,86 @@ targetFiles:
         numberOfDirections: 32
         numberOfSteps:
           - 120
+      - filename: ingame/level_0/enemy_shot_dir00.svg
+        id: ES00
+        numberOfDirections: 0
+        numberOfSteps:
+          - 1
+      - filename: ingame/level_0/enemy_shot_dir01.svg
+        id: ES01
+        numberOfDirections: 0
+        numberOfSteps:
+          - 1
+      - filename: ingame/level_0/enemy_shot_dir02.svg
+        id: ES02
+        numberOfDirections: 0
+        numberOfSteps:
+          - 1
+      - filename: ingame/level_0/enemy_shot_dir03.svg
+        id: ES03
+        numberOfDirections: 0
+        numberOfSteps:
+          - 1
+      - filename: ingame/level_0/enemy_shot_dir04.svg
+        id: ES04
+        numberOfDirections: 0
+        numberOfSteps:
+          - 1
+      - filename: ingame/level_0/enemy_shot_dir05.svg
+        id: ES05
+        numberOfDirections: 0
+        numberOfSteps:
+          - 1
+      - filename: ingame/level_0/enemy_shot_dir06.svg
+        id: ES06
+        numberOfDirections: 0
+        numberOfSteps:
+          - 1
+      - filename: ingame/level_0/enemy_shot_dir07.svg
+        id: ES07
+        numberOfDirections: 0
+        numberOfSteps:
+          - 1
+      - filename: ingame/level_0/enemy_shot_dir08.svg
+        id: ES08
+        numberOfDirections: 0
+        numberOfSteps:
+          - 1
+      - filename: ingame/level_0/enemy_shot_dir09.svg
+        id: ES09
+        numberOfDirections: 0
+        numberOfSteps:
+          - 1
+      - filename: ingame/level_0/enemy_shot_dir10.svg
+        id: ES10
+        numberOfDirections: 0
+        numberOfSteps:
+          - 1
+      - filename: ingame/level_0/enemy_shot_dir11.svg
+        id: ES11
+        numberOfDirections: 0
+        numberOfSteps:
+          - 1
+      - filename: ingame/level_0/enemy_shot_dir12.svg
+        id: ES12
+        numberOfDirections: 0
+        numberOfSteps:
+          - 1
+      - filename: ingame/level_0/enemy_shot_dir13.svg
+        id: ES13
+        numberOfDirections: 0
+        numberOfSteps:
+          - 1
+      - filename: ingame/level_0/enemy_shot_dir14.svg
+        id: ES14
+        numberOfDirections: 0
+        numberOfSteps:
+          - 1
+      - filename: ingame/level_0/enemy_shot_dir15.svg
+        id: ES15
+        numberOfDirections: 0
+        numberOfSteps:
+          - 1
       - filename: .bobtype
         id: BT01
         gfxId: E01N
@@ -266,6 +344,28 @@ targetFiles:
           - 1
           - 30
           - 30
+      - filename: .bobtype
+        id: BT05
+        gfxId: E05N
+        gfxHitId: E05N
+        width: 16
+        height: 5
+      - filename: .enemytype
+        id: ET05
+        bobtypeId: BT05
+        hitpoints: 0
+        score: 0
+        layer: AIR
+        collidesWithPlayer: true
+        collidesWithPlayerShot: false
+        destroyable: false
+        movement: FLYING_ANIMLOOP
+        animloopDelay: 4
+        boundingBox:
+          - 0
+          - 0
+          - 4
+          - 4
 
 diskimageFiles:
   - filename: Hydron.adf

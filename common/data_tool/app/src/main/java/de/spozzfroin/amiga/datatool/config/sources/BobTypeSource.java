@@ -119,4 +119,12 @@ class BobTypeSource extends AbstractSource {
 	public List<IndexEntry> getIndex() {
 		return Arrays.asList(IndexEntry.create(this.getId(), new byte[0], this)); // no metadata
 	}
+
+	String getGfxId() {
+		return this.gfxId;
+	}
+
+	int getWidth() {
+		return this.width;
+	}
 }

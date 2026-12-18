@@ -21,10 +21,50 @@ ig_start:
   move.b     #$03,c_om_lives(a4)
   move.l     #$000000,c_om_score(a4)
   move.l     #$000100,c_om_hiscore(a4)
-  ;move.l     #10600,d0                                  ; 12800 is max for first level
+  ;move.l     #7700,d0                                   ; 12800 is max for first level
   ; REMOVE ME - test values
   clr.b      ig_om_initial_init_done(a4)
   bsr        ig_init
+
+  ; TESTCODE - BEGIN
+  if         0
+  lea.l      .dummy_spawn_data(pc),a2
+  move.l     #"ET05",d0
+  bsr        datafiles_get_pointer                      ; pointer to enemytype-struct
+  move.l     df_idx_ptr_rawdata(a0),a3
+  move.l     a3,df_tld_enm_enemytype(a2)
+
+  move.l     enemytype_bobtype_id(a3),d0
+  bsr        datafiles_get_pointer                      ; pointer to bobtype-struct
+  move.l     df_idx_ptr_rawdata(a0),a0
+  move.l     a0,enemytype_bobtype_pointer(a3)
+
+  move.l     bobtype_gfx_id(a0),d0
+  bsr        datafiles_get_pointer                      ; pointer to gfx-struct
+  move.l     enemytype_bobtype_pointer(a3),a3
+  move.l     df_idx_ptr_rawdata(a0),d0
+  move.l     d0,bobtype_data_pointer(a3)
+  lea.l      df_idx_metadata(a0),a0
+  add.l      df_iff_rawsize(a0),d0
+  move.l     d0,bobtype_mask_pointer(a3)
+
+  move.w     #180,df_tld_enm_xpos(a2)
+  clr.w      df_tld_enm_ypos+2(a2)
+  move.w     #-8,df_tld_enm_ypos(a2)
+  clr.w      df_tld_enm_ypos+2(a2)
+  clr.l      df_tld_enm_level_ypos(a2)                  ; not needed
+
+  move.l     #"ES04",d0
+  bsr        datafiles_get_pointer
+  move.l     a0,df_tld_enm_movement(a2)
+
+  bsr        enemies_spawn_one
+  bra.s      .main_loop
+ .dummy_spawn_data:
+  dcb.b      df_tld_enm_sizeof
+  even
+  endif
+  ; TESTCODE - END
 
 .main_loop:
   tst.b      ig_om_end_mainloop(a4)
