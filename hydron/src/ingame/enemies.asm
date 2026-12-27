@@ -83,7 +83,52 @@ enemies_init:
   lea.l      df_tld_enm_sizeof(a1),a1
   bra.s      .init_types_loop
 .init_types_loop_end:
- 
+
+  ; init enemybullet structs
+  move.l     #"EBDL",d0
+  bsr        datafiles_get_pointer
+  move.l     df_idx_ptr_rawdata(a0),a1
+  move.w     (a1)+,d7
+  subq.w     #1,d7
+.init_bullets_loop:
+  move.l     (a1)+,d0
+  bsr        datafiles_get_pointer
+  move.l     df_idx_ptr_rawdata(a0),a2
+
+  ; set enemytype pointer
+  move.l     df_tld_enm_enemytype(a2),d0
+  bsr        datafiles_get_pointer
+  move.l     df_idx_ptr_rawdata(a0),a3
+  move.l     a3,df_tld_enm_enemytype(a2)
+
+  ; set bobtype pointer
+  move.l     enemytype_bobtype_id(a3),d0
+  bsr        datafiles_get_pointer
+  move.l     df_idx_ptr_rawdata(a0),a0
+  move.l     a0,enemytype_bobtype_pointer(a3)
+
+  ; set pointer to gfx (only for normal and not for being hit, because bullets can't be hit)
+  move.l     bobtype_gfx_id(a0),d0
+  bsr        datafiles_get_pointer
+  move.l     enemytype_bobtype_pointer(a3),a3
+  move.l     df_idx_ptr_rawdata(a0),d0
+  move.l     d0,bobtype_data_pointer(a3)
+  lea.l      df_idx_metadata(a0),a0
+  add.l      df_iff_rawsize(a0),d0
+  move.l     d0,bobtype_mask_pointer(a3)
+
+  ; set direction pointers
+  moveq.l    #EnemyBulletDirections-1,d6
+  lea.l      enemybullet_directions(a2),a3
+.init_bullets_directions_loop:
+  move.l     (a3),d0
+  bsr        datafiles_get_pointer
+  move.l     a0,(a3)+                                                 ; metadata pointer (needed by spawn code), not raw data pointer 
+  dbf        d6,.init_bullets_directions_loop
+
+  ; next bullet definition
+  dbf        d7,.init_bullets_loop
+
   ; init finished
   rts
 

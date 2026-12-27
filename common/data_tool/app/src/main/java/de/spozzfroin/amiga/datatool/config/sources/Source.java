@@ -57,7 +57,7 @@ public interface Source {
 
 	void calcAdditionalData(Config config) throws Exception;
 
-	void writeRawData(Config config, OutputStream data) throws Exception;
+	void writeRawData(Config config, OutputStream outputStream) throws Exception;
 
 	List<IndexEntry> getIndex();
 

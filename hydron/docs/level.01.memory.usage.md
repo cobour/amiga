@@ -10,7 +10,7 @@
 | E03H | 768 | ingame/level_01/ShieldWall_32x_hit.png |
 | E04N | 1536 | ingame/level_01/Dome_Shooter_32x.png |
 | E04H | 768 | ingame/level_01/Dome_Shooter_32x_hit.png |
-| E05N | 240 | ingame/level_01/EnemyShot_5x_PLACEHOLDER.png |
+| E99N | 240 | ingame/level_01/EnemyShot_5x_PLACEHOLDER.png |
 | SBU0 | 8228 | ingame/common/player_bullets_0.wav |
 | IGCL | 2580 | ingame/common/ingame_copperlist.asm |
 | SLEX | 5612 | ingame/common/explosion_30db.wav |
@@ -20,7 +20,11 @@
 # other mem data file(s)
 | ID | size in bytes | filename |
 | --- | --- | --- |
-| file index | 1210 | |
+| file index | 1238 | |
+| BT99 | 294 | .bobtype |
+| ET99 | 30 | .enemytype |
+| EB99 | 84 | .enemybullet |
+| EBDL | 6 | .enemybulletdefinitionlist |
 | MODP | 8252 | ingame/level_01/vision.mod |
 | COLS | 64 | ingame/level_01/Hydron_Tiles.png |
 | TLS0 | 86016 | ingame/level_01/Hydron_Tiles.png |
@@ -30,22 +34,22 @@
 | EM03 | 3000 | ingame/level_01/little_loop.svg |
 | EM04 | 1200 | ingame/level_01/topleft_flat_down_to_rightbottom.svg |
 | EM05 | 1200 | ingame/level_01/topright_flat_down_to_leftbottom.svg |
-| ES00 | 10 | ingame/level_01/enemy_shot_dir00.svg |
-| ES01 | 10 | ingame/level_01/enemy_shot_dir01.svg |
-| ES02 | 10 | ingame/level_01/enemy_shot_dir02.svg |
-| ES03 | 10 | ingame/level_01/enemy_shot_dir03.svg |
-| ES04 | 10 | ingame/level_01/enemy_shot_dir04.svg |
-| ES05 | 10 | ingame/level_01/enemy_shot_dir05.svg |
-| ES06 | 10 | ingame/level_01/enemy_shot_dir06.svg |
-| ES07 | 10 | ingame/level_01/enemy_shot_dir07.svg |
-| ES08 | 10 | ingame/level_01/enemy_shot_dir08.svg |
-| ES09 | 10 | ingame/level_01/enemy_shot_dir09.svg |
-| ES10 | 10 | ingame/level_01/enemy_shot_dir10.svg |
-| ES11 | 10 | ingame/level_01/enemy_shot_dir11.svg |
-| ES12 | 10 | ingame/level_01/enemy_shot_dir12.svg |
-| ES13 | 10 | ingame/level_01/enemy_shot_dir13.svg |
-| ES14 | 10 | ingame/level_01/enemy_shot_dir14.svg |
-| ES15 | 10 | ingame/level_01/enemy_shot_dir15.svg |
+| ES90 | 10 | ingame/level_01/enemy_shot_dir00.svg |
+| ES91 | 10 | ingame/level_01/enemy_shot_dir01.svg |
+| ES92 | 10 | ingame/level_01/enemy_shot_dir02.svg |
+| ES93 | 10 | ingame/level_01/enemy_shot_dir03.svg |
+| ES94 | 10 | ingame/level_01/enemy_shot_dir04.svg |
+| ES95 | 10 | ingame/level_01/enemy_shot_dir05.svg |
+| ES96 | 10 | ingame/level_01/enemy_shot_dir06.svg |
+| ES97 | 10 | ingame/level_01/enemy_shot_dir07.svg |
+| ES98 | 10 | ingame/level_01/enemy_shot_dir08.svg |
+| ES99 | 10 | ingame/level_01/enemy_shot_dir09.svg |
+| ES9A | 10 | ingame/level_01/enemy_shot_dir10.svg |
+| ES9B | 10 | ingame/level_01/enemy_shot_dir11.svg |
+| ES9C | 10 | ingame/level_01/enemy_shot_dir12.svg |
+| ES9D | 10 | ingame/level_01/enemy_shot_dir13.svg |
+| ES9E | 10 | ingame/level_01/enemy_shot_dir14.svg |
+| ES9F | 10 | ingame/level_01/enemy_shot_dir15.svg |
 | BT01 | 294 | .bobtype |
 | ET01 | 30 | .enemytype |
 | BT02 | 294 | .bobtype |
@@ -54,8 +58,6 @@
 | ET03 | 30 | .enemytype |
 | BT04 | 294 | .bobtype |
 | ET04 | 30 | .enemytype |
-| BT05 | 294 | .bobtype |
-| ET05 | 30 | .enemytype |
 | PASC | 60 | ingame/common/panel_score.png |
 | PAHI | 60 | ingame/common/panel_hiscore.png |
 | PALI | 40 | ingame/common/panel_lives.png |
@@ -81,8 +83,8 @@
 | description | size in bytes |
 | --- | --- |
 | stack | 16384 |
-| code | 27044 |
+| code | 27022 |
 | om struct | 7696 |
-| datafiles | 137274 |
-| total | 188398 |
-| free | 335890 |
+| datafiles | 137392 |
+| total | 188494 |
+| free | 335794 |

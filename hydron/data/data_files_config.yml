@@ -84,7 +84,7 @@ targetFiles:
         colorsLimit: 64
         withMask: false
       - filename: ingame/level_01/EnemyShot_5x_PLACEHOLDER.png
-        id: E05N
+        id: E99N
         colorsLimit: 64
 
   - filename: F100
@@ -140,6 +140,52 @@ targetFiles:
     memoryUsageOmStruct: ig_om_sizeof
     memoryUsageCodeFile: C000
     sources:
+      - filename: .bobtype
+        id: BT99
+        gfxId: E99N
+        gfxHitId: E99N
+        width: 16
+        height: 5
+      - filename: .enemytype
+        id: ET99
+        bobtypeId: BT99
+        hitpoints: 0
+        score: 0
+        layer: AIR
+        collidesWithPlayer: true
+        collidesWithPlayerShot: false
+        destroyable: false
+        movement: FLYING_ANIMLOOP
+        animloopDelay: 4
+        boundingBox:
+          - 0
+          - 0
+          - 4
+          - 4
+      - filename: .enemybullet
+        id: EB99
+        enemytypeId: ET99
+        directions:
+          - ES90
+          - ES91
+          - ES92
+          - ES93
+          - ES94
+          - ES95
+          - ES96
+          - ES97
+          - ES98
+          - ES99
+          - ES9A
+          - ES9B
+          - ES9C
+          - ES9D
+          - ES9E
+          - ES9F
+      - filename: .enemybulletdefinitionlist
+        id: EBDL # MUST be the same in all levels
+        enemyBulletDefinitionList:
+          - EB99
       - filename: ingame/level_01/vision.mod
         id: MODP # MUST be the same in all levels
       - filename: ingame/level_01/Hydron_Tiles.png
@@ -181,82 +227,82 @@ targetFiles:
         numberOfSteps:
           - 120
       - filename: ingame/level_01/enemy_shot_dir00.svg
-        id: ES00
+        id: ES90
         numberOfDirections: 0
         numberOfSteps:
           - 1
       - filename: ingame/level_01/enemy_shot_dir01.svg
-        id: ES01
+        id: ES91
         numberOfDirections: 0
         numberOfSteps:
           - 1
       - filename: ingame/level_01/enemy_shot_dir02.svg
-        id: ES02
+        id: ES92
         numberOfDirections: 0
         numberOfSteps:
           - 1
       - filename: ingame/level_01/enemy_shot_dir03.svg
-        id: ES03
+        id: ES93
         numberOfDirections: 0
         numberOfSteps:
           - 1
       - filename: ingame/level_01/enemy_shot_dir04.svg
-        id: ES04
+        id: ES94
         numberOfDirections: 0
         numberOfSteps:
           - 1
       - filename: ingame/level_01/enemy_shot_dir05.svg
-        id: ES05
+        id: ES95
         numberOfDirections: 0
         numberOfSteps:
           - 1
       - filename: ingame/level_01/enemy_shot_dir06.svg
-        id: ES06
+        id: ES96
         numberOfDirections: 0
         numberOfSteps:
           - 1
       - filename: ingame/level_01/enemy_shot_dir07.svg
-        id: ES07
+        id: ES97
         numberOfDirections: 0
         numberOfSteps:
           - 1
       - filename: ingame/level_01/enemy_shot_dir08.svg
-        id: ES08
+        id: ES98
         numberOfDirections: 0
         numberOfSteps:
           - 1
       - filename: ingame/level_01/enemy_shot_dir09.svg
-        id: ES09
+        id: ES99
         numberOfDirections: 0
         numberOfSteps:
           - 1
       - filename: ingame/level_01/enemy_shot_dir10.svg
-        id: ES10
+        id: ES9A
         numberOfDirections: 0
         numberOfSteps:
           - 1
       - filename: ingame/level_01/enemy_shot_dir11.svg
-        id: ES11
+        id: ES9B
         numberOfDirections: 0
         numberOfSteps:
           - 1
       - filename: ingame/level_01/enemy_shot_dir12.svg
-        id: ES12
+        id: ES9C
         numberOfDirections: 0
         numberOfSteps:
           - 1
       - filename: ingame/level_01/enemy_shot_dir13.svg
-        id: ES13
+        id: ES9D
         numberOfDirections: 0
         numberOfSteps:
           - 1
       - filename: ingame/level_01/enemy_shot_dir14.svg
-        id: ES14
+        id: ES9E
         numberOfDirections: 0
         numberOfSteps:
           - 1
       - filename: ingame/level_01/enemy_shot_dir15.svg
-        id: ES15
+        id: ES9F
         numberOfDirections: 0
         numberOfSteps:
           - 1
@@ -344,28 +390,6 @@ targetFiles:
           - 1
           - 30
           - 30
-      - filename: .bobtype
-        id: BT05
-        gfxId: E05N
-        gfxHitId: E05N
-        width: 16
-        height: 5
-      - filename: .enemytype
-        id: ET05
-        bobtypeId: BT05
-        hitpoints: 0
-        score: 0
-        layer: AIR
-        collidesWithPlayer: true
-        collidesWithPlayerShot: false
-        destroyable: false
-        movement: FLYING_ANIMLOOP
-        animloopDelay: 4
-        boundingBox:
-          - 0
-          - 0
-          - 4
-          - 4
 
 diskimageFiles:
   - filename: Hydron.adf

@@ -28,41 +28,13 @@ ig_start:
 
   ; TESTCODE - BEGIN
   if         0
-  lea.l      .dummy_spawn_data(pc),a2
-  move.l     #"ET05",d0
-  bsr        datafiles_get_pointer                      ; pointer to enemytype-struct
-  move.l     df_idx_ptr_rawdata(a0),a3
-  move.l     a3,df_tld_enm_enemytype(a2)
-
-  move.l     enemytype_bobtype_id(a3),d0
-  bsr        datafiles_get_pointer                      ; pointer to bobtype-struct
-  move.l     df_idx_ptr_rawdata(a0),a0
-  move.l     a0,enemytype_bobtype_pointer(a3)
-
-  move.l     bobtype_gfx_id(a0),d0
-  bsr        datafiles_get_pointer                      ; pointer to gfx-struct
-  move.l     enemytype_bobtype_pointer(a3),a3
-  move.l     df_idx_ptr_rawdata(a0),d0
-  move.l     d0,bobtype_data_pointer(a3)
-  lea.l      df_idx_metadata(a0),a0
-  add.l      df_iff_rawsize(a0),d0
-  move.l     d0,bobtype_mask_pointer(a3)
-
-  move.w     #180,df_tld_enm_xpos(a2)
-  clr.w      df_tld_enm_ypos+2(a2)
-  move.w     #-8,df_tld_enm_ypos(a2)
-  clr.w      df_tld_enm_ypos+2(a2)
-  clr.l      df_tld_enm_level_ypos(a2)                  ; not needed
-
-  move.l     #"ES04",d0
+  move.l     #"EB99",d0
   bsr        datafiles_get_pointer
-  move.l     a0,df_tld_enm_movement(a2)
-
+  move.l     df_idx_ptr_rawdata(a0),a2
+  move.w     #180,df_tld_enm_xpos(a2)                                 ; no fraction
+  move.w     #-8,df_tld_enm_ypos(a2)                                  ; no fraction
+  move.l     enemybullet_directions+16(a2),df_tld_enm_movement(a2)    ; direction number 5 aka straight down
   bsr        enemies_spawn_one
-  bra.s      .main_loop
- .dummy_spawn_data:
-  dcb.b      df_tld_enm_sizeof
-  even
   endif
   ; TESTCODE - END
 
@@ -82,10 +54,10 @@ ig_start:
 
   bsr        fade_ingame_update
   bsr        player_update
-  bsr        player_weapon_update                       ; MUST be called after player_update (because player_update spawns new bullets)
+  bsr        player_weapon_update                                     ; MUST be called after player_update (because player_update spawns new bullets)
   bsr        panel_update
   bsr        enemies_update
-  bsr        background_update                          ; MUST be called before any update-routines that modify the bitplanes
+  bsr        background_update                                        ; MUST be called before any update-routines that modify the bitplanes
   bsr        bob_update
   bsr        explosions_update
 
@@ -101,8 +73,8 @@ ig_start:
   bsr        explosions_air_draw
 
   ifd        RED_TIMING
-  move.w     #$0f00,COLOR00(a6)                         ; end of preparation of next frame
-  endif                                                 ; ifd RED_TIMING
+  move.w     #$0f00,COLOR00(a6)                                       ; end of preparation of next frame
+  endif                                                               ; ifd RED_TIMING
 
   ; check position of vertical beam, MUST be below visible area
 .wait_for_beam:
@@ -123,7 +95,7 @@ ig_start:
   rts
 
 .load_datafiles:
-  move.l     #"F101",d1                                 ; TODO: table with level number -> file id
+  move.l     #"F101",d1                                               ; TODO: table with level number -> file id
   move.l     chip_mem_ptr(pc),d6
   add.l      #ig_cm_framebuffer_one+15000,d6
   move.l     other_mem_ptr(pc),a0
@@ -132,7 +104,7 @@ ig_start:
   add.l      #ig_cm_framebuffer_one,d7
   move.l     chip_mem_ptr(pc),a1
   add.l      #ig_cm_datfile,a1
-  bra        datafiles_load_and_unzip                   ; implicit rts
+  bra        datafiles_load_and_unzip                                 ; implicit rts
 
 ; in:
 ;   d0 - value for ig_om_background_level_ypos or zero for beginning of level
@@ -145,7 +117,7 @@ ig_init:
   bne.s      .reset_levelpos
 
   move.l     d0,-(sp)
-  bsr        buffers_init                               ; MUST be called FIRST, because sets vars needed by other inits
+  bsr        buffers_init                                             ; MUST be called FIRST, because sets vars needed by other inits
   bsr        panel_init
   bsr        player_init
   move.l     (sp)+,d0
@@ -154,7 +126,7 @@ ig_init:
   bsr        bob_init
   bsr        enemies_init
   bsr        enemies_fast_forward
-  bsr        enemies_spawn                              ; first spawn check, maybe enemies are there at the very beginning
+  bsr        enemies_spawn                                            ; first spawn check, maybe enemies are there at the very beginning
   bsr        explosions_init
   bsr        coll_init
   bsr        ctrl_take_system
@@ -165,7 +137,7 @@ ig_init:
 
 .reset_levelpos:
   move.l     d0,-(sp)
-  bsr        buffers_init                               ; MUST be called FIRST, because sets vars needed by other inits
+  bsr        buffers_init                                             ; MUST be called FIRST, because sets vars needed by other inits
   bsr        panel_init
   bsr        player_init
   move.l     (sp)+,d0
@@ -173,9 +145,9 @@ ig_init:
   bsr        fade_ingame_init
   bsr        bob_init
   bsr        enemies_fast_forward
-  bsr        enemies_spawn                              ; first spawn check, maybe enemies are there at the very beginning
+  bsr        enemies_spawn                                            ; first spawn check, maybe enemies are there at the very beginning
   bsr        explosions_init
-  bra        coll_init                                  ; implicit rts
+  bra        coll_init                                                ; implicit rts
 
 .init_music:
   move.l     #"MODS",d0
@@ -190,4 +162,4 @@ ig_init:
   move.b     #1,(a0)
   rts
 
-  endif                                                 ; ifnd INGAME_ASM
+  endif                                                               ; ifnd INGAME_ASM

@@ -34,6 +34,10 @@ public class SourceFactory {
 			return new EnemyTypeSource(targetFile);
 		case "png":
 			return new PngSource(targetFile);
+		case "enemybullet":
+			return new EnemyBulletSource(targetFile);
+		case "enemybulletdefinitionlist":
+			return new EnemyBulletDefinitionListSource(targetFile);
 		default:
 			throw new RuntimeException("unknown extension: " + extension);
 		}

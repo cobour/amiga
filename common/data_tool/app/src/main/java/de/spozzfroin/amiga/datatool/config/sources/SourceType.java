@@ -6,7 +6,8 @@ import java.nio.charset.StandardCharsets;
 public enum SourceType {
 
 	ASSEMBLER("ASM "), IFF("IFF "), MOD("MOD "), WAV("WAV "), TILED_PLAYFIELD("TLDP"), PALETTE("COLS"),
-	SVG_PATH("SVGP"), BOB_TYPE("BOBT"), ENEMY_TYPE("ENMT"), PNG("PNG ");
+	SVG_PATH("SVGP"), BOB_TYPE("BOBT"), ENEMY_TYPE("ENMT"), PNG("PNG "), ENEMY_BULLET("ENBU"),
+	ENEMY_BULLET_DEFINITION_LIST("EBDL");
 
 	// see datafiles.i
 	private final String type;
