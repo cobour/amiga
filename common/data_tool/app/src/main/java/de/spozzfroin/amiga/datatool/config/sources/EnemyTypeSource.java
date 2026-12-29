@@ -41,6 +41,9 @@ class EnemyTypeSource extends AbstractSource {
 	private List<Integer> boundingBox;
 	private int hitpoints;
 	private int score;
+	private String bullettype;
+	private int shootInitialDelay;
+	private int shootDelay;
 	private EnemyTypeLayer layer;
 	private boolean collidesWithPlayer;
 	private boolean collidesWithPlayerShot;
@@ -89,6 +92,32 @@ class EnemyTypeSource extends AbstractSource {
 			this.score = (int) parameter.get("score");
 		} else {
 			throw new IllegalArgumentException("score not defined!");
+		}
+		//
+		if (parameter.containsKey("bullettype")) {
+			this.bullettype = (String) parameter.get("bullettype");
+		} else {
+			this.bullettype = null; // optional parameter
+		}
+		//
+		if (parameter.containsKey("shootInitialDelay")) {
+			this.shootInitialDelay = (int) parameter.get("shootInitialDelay");
+		} else {
+			if (this.bullettype != null) {
+				throw new IllegalArgumentException("shootInitialDelay not defined!");
+			} else {
+				this.shootInitialDelay = 0;
+			}
+		}
+		//
+		if (parameter.containsKey("shootDelay")) {
+			this.shootDelay = (int) parameter.get("shootDelay");
+		} else {
+			if (this.bullettype != null) {
+				throw new IllegalArgumentException("shootDelay not defined!");
+			} else {
+				this.shootDelay = 0;
+			}
 		}
 		//
 		if (parameter.containsKey("layer")) {
@@ -143,6 +172,10 @@ class EnemyTypeSource extends AbstractSource {
 		});
 		BINARY_VALUE_CONVERTER.writeWord(this.hitpoints, outputStream); // enemytype_hitpoints
 		BINARY_VALUE_CONVERTER.writeWordBCD(this.score, outputStream); // enemytype_score
+		BINARY_VALUE_CONVERTER.writeLong(this.bullettype, outputStream); // enemytype_bullettype_id
+		BINARY_VALUE_CONVERTER.writeLong(0, outputStream); // enemytype_bullettype_pointer
+		BINARY_VALUE_CONVERTER.writeWord(this.shootInitialDelay, outputStream); // enemytype_shoot_initial_delay
+		BINARY_VALUE_CONVERTER.writeWord(this.shootDelay, outputStream); // enemytype_shoot_delay
 		BINARY_VALUE_CONVERTER.writeByte(this.layer.id, outputStream); // enemytype_layer
 		BINARY_VALUE_CONVERTER.writeByte(this.collidesWithPlayer ? 1 : 0, outputStream); // enemytype_collides_with_player
 		BINARY_VALUE_CONVERTER.writeByte(this.collidesWithPlayerShot ? 1 : 0, outputStream); // enemytype_collides_with_playershot

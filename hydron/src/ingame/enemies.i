@@ -40,6 +40,10 @@ enemytype_bobtype_pointer:           rs.l       1                               
 enemytype_bounding_box:              rs.b       coll_bounding_box_sizeof              ; bounding box of enemy (relative to screen position)
 enemytype_hitpoints:                 rs.w       1                                     ; initial hitpoints
 enemytype_score:                     rs.w       1                                     ; score that is earned when enemy of this type is destroyed
+enemytype_bullettype_id:             rs.l       1                                     ; zero when enemytype is not a shooter; ID of bullettype otherwise
+enemytype_bullettype_pointer:        rs.l       1                                     ; zero when enemytype is not a shooter; pointer to corresponding bullettype otherwise
+enemytype_shoot_initial_delay:       rs.w       1                                     ; zero when enemytype is not a shooter; delay for first shot otherwise 
+enemytype_shoot_delay:               rs.w       1                                     ; zero when enemytype is not a shooter; delay between shots otherwise 
 enemytype_layer:                     rs.b       1                                     ; layer of the enemytype, see EnemyLayer*
 enemytype_collides_with_player:      rs.b       1                                     ; boolean - does collide with player (and kills player)
 enemytype_collides_with_playershot:  rs.b       1                                     ; boolean - does collide with playershot (removes playershot and may suffer damage)
@@ -58,6 +62,8 @@ enemy_move_end_of_table:             rs.l       1                               
 enemy_bounding_box:                  rs.b       coll_bounding_box_sizeof              ; bounding box of enemy (absolute screen position values, updated for every frame depending on current screen position)
 enemy_hitpoints:                     rs.w       1                                     ; current hitpoints
 enemy_framecounter:                  rs.w       1                                     ; incremented in every enemies_update call
+enemy_shoot_delaycounter:            rs.w       1                                     ; current delay counter for spawning next bullet if enemy is a shooter
+enemy_offset_shoot_delay:            rs.w       1                                     ; contains enemytype_shoot_initial_delay or enemytype_shoot_delay
 enemy_var_block:                     rs.w       1                                     ; variable block ; may be used by movement subroutines, will be initialised with zero
 enemy_sizeof:                        rs.b       0
 

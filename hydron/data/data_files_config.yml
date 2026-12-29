@@ -380,6 +380,9 @@ targetFiles:
         bobtypeId: BT04
         hitpoints: 12
         score: 25
+        bullettype: EB99
+        shootInitialDelay: 40
+        shootDelay: 125
         layer: GROUND
         collidesWithPlayer: false
         collidesWithPlayerShot: true

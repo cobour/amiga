@@ -58,16 +58,19 @@ enemies_init:
 .init_types_loop:
   cmp.l      a1,d7
   beq.s      .init_types_loop_end
+  ; pointer to enemytype-struct
   move.l     df_tld_enm_enemytype(a1),d0
   bsr        datafiles_get_pointer
-  move.l     df_idx_ptr_rawdata(a0),a2                                ; pointer to enemytype-struct
+  move.l     df_idx_ptr_rawdata(a0),a2
   move.l     a2,df_tld_enm_enemytype(a1)
+  ; pointer to bobtype-struct
   move.l     enemytype_bobtype_id(a2),d0
   bsr        datafiles_get_pointer
-  move.l     df_idx_ptr_rawdata(a0),a3                                ; pointer to bobtype-struct
+  move.l     df_idx_ptr_rawdata(a0),a3
   move.l     a3,enemytype_bobtype_pointer(a2)
+  ; pointer to gfx-struct
   move.l     bobtype_gfx_id(a3),d0
-  bsr        datafiles_get_pointer                                    ; pointer to gfx-struct
+  bsr        datafiles_get_pointer
   move.l     df_idx_ptr_rawdata(a0),d0
   move.l     d0,bobtype_data_pointer(a3)
   lea.l      df_idx_metadata(a0),a0
@@ -79,7 +82,13 @@ enemies_init:
   move.l     df_idx_ptr_rawdata(a0),d0
   move.l     d0,bobtype_hit_data_pointer(a3)
 .no_hit_gfx:
+  ; pointer to bullettype struct
+  move.l     enemytype_bullettype_id(a2),d0
+  beq.s      .init_types_loop_next
+  bsr        datafiles_get_pointer
+  move.l     df_idx_ptr_rawdata(a0),enemytype_bullettype_pointer(a2)
   ; next
+.init_types_loop_next:
   lea.l      df_tld_enm_sizeof(a1),a1
   bra.s      .init_types_loop
 .init_types_loop_end:
@@ -123,7 +132,7 @@ enemies_init:
 .init_bullets_directions_loop:
   move.l     (a3),d0
   bsr        datafiles_get_pointer
-  move.l     a0,(a3)+                                                 ; metadata pointer (needed by spawn code), not raw data pointer 
+  move.l     a0,(a3)+                                                       ; metadata pointer (needed by spawn code), not raw data pointer 
   dbf        d6,.init_bullets_directions_loop
 
   ; next bullet definition
@@ -133,7 +142,6 @@ enemies_init:
   rts
 
 enemies_spawn:
-  moveq.l    #0,d5
   move.l     ig_om_enemies_spawn_data_pointer(a4),a2
   move.l     ig_om_enemies_spawn_data_end_pointer(a4),d6
   cmp.l      d6,a2
@@ -158,6 +166,7 @@ enemies_spawn:
 ; in:
 ;   a2 - pointer to spawn info struct (see df_tld_enm_sizeof)
 enemies_spawn_one:
+  movem.l    d0/d7/a0-a1/a3,-(sp)
   ; find empty spot
   lea.l      ig_om_enemies(a4),a1
   moveq.l    #EnemiesCount-1,d7
@@ -182,16 +191,19 @@ enemies_spawn_one:
   clr.w      bob_anim_offset+2(a1)
   clr.l      enemy_move_next_step(a1)
   clr.w      enemy_framecounter(a1)
+  clr.w      enemy_shoot_delaycounter(a1)
+  move.w     #enemytype_shoot_initial_delay,enemy_offset_shoot_delay(a1)
   clr.w      enemy_var_block(a1)
   ; if movement table is present, initialize necessary fields
-  move.l     df_tld_enm_movement(a2),a0
-  cmp.l      d5,a0                                                    ; d5 = zero
+  move.l     df_tld_enm_movement(a2),d0
   beq.s      .exit
+  move.l     d0,a0
   move.l     df_idx_ptr_rawdata(a0),a3
   move.l     a3,enemy_move_next_step(a1)
   add.l      df_idx_metadata+df_svgp_size(a0),a3
   move.l     a3,enemy_move_end_of_table(a1)
 .exit:
+  movem.l    (sp)+,d0/d7/a0-a1/a3
   rts
 
 enemies_update:
@@ -200,51 +212,71 @@ enemies_update:
   ; move enemies
   lea.l      ig_om_enemies(a4),a0
   moveq.l    #EnemiesCount-1,d7
-.move_loop:
+.update_loop:
   cmp.w      #BobStatusActive,bob_status(a0)
-  bne        .move_loop_next
+  bne        .update_loop_next
+
   add.w      #1,enemy_framecounter(a0)
   move.l     enemy_enemytype_pointer(a0),a1
 
+  ; if enemy is a shooter, spawn bullet when necessary
+  move.l     enemytype_bullettype_pointer(a1),d0
+  beq.s      .update_loop_end_of_shooter
+  add.w      #1,enemy_shoot_delaycounter(a0)
+  move.w     enemy_offset_shoot_delay(a0),d2
+  move.w     (a1,d2.w),d1
+  cmp.w      enemy_shoot_delaycounter(a0),d1
+  bgt.s      .update_loop_end_of_shooter
+  ; spawn new bullet
+  clr.w      enemy_shoot_delaycounter(a0)
+  move.w     #enemytype_shoot_delay,enemy_offset_shoot_delay(a0)
+  move.l     d0,a2
+  ; TODO find correct direction and starting point - this 3 lines are just test code
+  move.w     bob_xpos(a0),df_tld_enm_xpos(a2)                               ; no fraction in spawn struct
+  move.w     bob_ypos(a0),df_tld_enm_ypos(a2)                               ; no fraction in spawn struct
+  move.l     enemybullet_directions+16(a2),df_tld_enm_movement(a2)          ; direction number 5 aka straight down
+  bsr        enemies_spawn_one
+.update_loop_end_of_shooter:
+
   ; if scrolling is active and layer is GROUND, move the enemy down by one pixel
   tst.b      ig_om_background_do_scroll(a4)
-  beq.s      .move_loop_end_of_ground_scroll_add
+  beq.s      .update_loop_end_of_ground_scroll_add
   cmp.b      #EnemyLayerGround,bob_layer(a0)
-  bne.s      .move_loop_end_of_ground_scroll_add
+  bne.s      .update_loop_end_of_ground_scroll_add
   add.w      #1,bob_ypos(a0)
-.move_loop_end_of_ground_scroll_add:
+.update_loop_end_of_ground_scroll_add:
 
   ; call movement subroutine
   moveq.l    #0,d0
   move.b     enemytype_movement(a1),d0
-  lsl.w      #3,d0                                                    ; every movement call takes 8 bytes (4 bytes bsr, 2 bytes bra.s and 2 bytes nop)
-  lea.l      .move_loop_call_subroutines(pc),a2
+  lsl.w      #3,d0                                                          ; every movement call takes 8 bytes (4 bytes bsr, 2 bytes bra.s and 2 bytes nop)
+  lea.l      .update_loop_call_move_subroutines(pc),a2
   add.l      d0,a2
   jmp        (a2)
-.move_loop_call_subroutines:
+.update_loop_call_move_subroutines:
   bsr        enemies_movement_none
-  bra.s      .move_loop_check_for_removal
+  bra.s      .update_loop_check_for_removal
   nop
   bsr        enemies_movement_flying_rotating
-  bra.s      .move_loop_check_for_removal
+  bra.s      .update_loop_check_for_removal
   nop
   bsr        enemies_movement_flying_animloop
-  bra.s      .move_loop_check_for_removal
+  bra.s      .update_loop_check_for_removal
   nop
 
-.move_loop_check_for_removal:
+.update_loop_check_for_removal:
   tst.b      d0 
-  beq.s      .move_loop_update_bounding_box
+  beq.s      .update_loop_update_bounding_box
   ; check if bob is no longer drawn, means it exited the visible screen, means it can be removed
   move.w     bob_restore_1a+bob_restore_bltsize(a0),d0
   swap       d0
   move.w     bob_restore_2a+bob_restore_bltsize(a0),d0
   tst.l      d0
-  bne.s      .move_loop_update_bounding_box
+  bne.s      .update_loop_update_bounding_box
   ; remove enemy/bob
   bsr        bob_clear_quick
 
-.move_loop_update_bounding_box:
+.update_loop_update_bounding_box:
   ; update bounding box for current enemy
   move.l     enemy_enemytype_pointer(a0),a2
   lea.l      enemytype_bounding_box(a2),a2
@@ -264,15 +296,15 @@ enemies_update:
   move.w     d2,(a2)+
   move.w     d3,(a2)
 
-.move_loop_next:
+.update_loop_next:
   lea.l      enemy_sizeof(a0),a0
-  dbf        d7,.move_loop
+  dbf        d7,.update_loop
 
   rts
 
 enemies_restore:
-  move.l     ig_om_bob_targetbuffer(a4),a1                            ; base pointer of target buffer
-  move.l     ig_om_buffer_three(a4),a2                                ; base pointer of source buffer
+  move.l     ig_om_bob_targetbuffer(a4),a1                                  ; base pointer of target buffer
+  move.l     ig_om_buffer_three(a4),a2                                      ; base pointer of source buffer
 
   lea.l      ig_om_enemies(a4),a0
   moveq.l    #EnemiesCount-1,d7
@@ -372,15 +404,15 @@ enemies_movement_flying_rotating:
   beq.s      .move_loop_end_of_table
   move.l     a2,enemy_move_next_step(a0)
   ; return boolean "check for removal?"
-  moveq.l    #0,d0                                                    ; enemy may NOT be removed
+  moveq.l    #0,d0                                                          ; enemy may NOT be removed
   rts
 .move_loop_end_of_table:
-  cmp.w      #8,enemy_framecounter(a0)                                ; for very short tables (enemy shots) check for at least 8 frames on-screen
+  cmp.w      #8,enemy_framecounter(a0)                                      ; for very short tables (enemy shots) check for at least 8 frames on-screen
   bgt.s      .may_be_removed
   moveq.l    #0,d0
   rts
 .may_be_removed:
-  moveq.l    #1,d0                                                    ; enemy may     be removed
+  moveq.l    #1,d0                                                          ; enemy may     be removed
   rts
 
 enemies_movement_flying_animloop:
@@ -418,15 +450,15 @@ enemies_movement_flying_animloop:
   beq.s      .move_loop_end_of_table
   move.l     a2,enemy_move_next_step(a0)
   ; return boolean "check for removal?"
-  moveq.l    #0,d0                                                    ; enemy may NOT be removed
+  moveq.l    #0,d0                                                          ; enemy may NOT be removed
   rts
 .move_loop_end_of_table:
-  cmp.w      #8,enemy_framecounter(a0)                                ; for very short tables (enemy shots) check for at least 8 frames on-screen
+  cmp.w      #8,enemy_framecounter(a0)                                      ; for very short tables (enemy shots) check for at least 8 frames on-screen
   bgt.s      .may_be_removed
   moveq.l    #0,d0
   rts
 .may_be_removed:
-  moveq.l    #1,d0                                                    ; enemy may     be removed
+  moveq.l    #1,d0                                                          ; enemy may     be removed
   rts
 
-  endif                                                               ; ifnd ENEMIES_ASM
+  endif                                                                     ; ifnd ENEMIES_ASM

@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | file index | 1238 | |
 | BT99 | 294 | .bobtype |
-| ET99 | 30 | .enemytype |
+| ET99 | 42 | .enemytype |
 | EB99 | 84 | .enemybullet |
 | EBDL | 6 | .enemybulletdefinitionlist |
 | MODP | 8252 | ingame/level_01/vision.mod |
@@ -51,13 +51,13 @@
 | ES9E | 10 | ingame/level_01/enemy_shot_dir14.svg |
 | ES9F | 10 | ingame/level_01/enemy_shot_dir15.svg |
 | BT01 | 294 | .bobtype |
-| ET01 | 30 | .enemytype |
+| ET01 | 42 | .enemytype |
 | BT02 | 294 | .bobtype |
-| ET02 | 30 | .enemytype |
+| ET02 | 42 | .enemytype |
 | BT03 | 294 | .bobtype |
-| ET03 | 30 | .enemytype |
+| ET03 | 42 | .enemytype |
 | BT04 | 294 | .bobtype |
-| ET04 | 30 | .enemytype |
+| ET04 | 42 | .enemytype |
 | PASC | 60 | ingame/common/panel_score.png |
 | PAHI | 60 | ingame/common/panel_hiscore.png |
 | PALI | 40 | ingame/common/panel_lives.png |
@@ -83,8 +83,8 @@
 | description | size in bytes |
 | --- | --- |
 | stack | 16384 |
-| code | 27022 |
-| om struct | 7696 |
-| datafiles | 137392 |
-| total | 188494 |
-| free | 335794 |
+| code | 27118 |
+| om struct | 7760 |
+| datafiles | 137452 |
+| total | 188714 |
+| free | 335574 |
