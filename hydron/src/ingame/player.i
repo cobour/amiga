@@ -15,6 +15,7 @@ PlayerShipAnimSwitchDelay    equ 10
 PlayerFireDelay              equ 8
 
 ; height of player ship in pixels
+PlayerShipWidth              equ 32
 PlayerShipHeight             equ 22
 
 ; player bullets (must be updated when new weapons are added)

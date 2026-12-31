@@ -83,8 +83,8 @@
 | description | size in bytes |
 | --- | --- |
 | stack | 16384 |
-| code | 27118 |
+| code | 27330 |
 | om struct | 7760 |
 | datafiles | 137452 |
-| total | 188714 |
-| free | 335574 |
+| total | 188926 |
+| free | 335362 |

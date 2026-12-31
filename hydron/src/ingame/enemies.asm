@@ -221,20 +221,65 @@ enemies_update:
 
   ; if enemy is a shooter, spawn bullet when necessary
   move.l     enemytype_bullettype_pointer(a1),d0
-  beq.s      .update_loop_end_of_shooter
+  beq        .update_loop_end_of_shooter
   add.w      #1,enemy_shoot_delaycounter(a0)
   move.w     enemy_offset_shoot_delay(a0),d2
   move.w     (a1,d2.w),d1
   cmp.w      enemy_shoot_delaycounter(a0),d1
-  bgt.s      .update_loop_end_of_shooter
-  ; spawn new bullet
+  bgt        .update_loop_end_of_shooter
+  ; new bullet must be spawned
   clr.w      enemy_shoot_delaycounter(a0)
   move.w     #enemytype_shoot_delay,enemy_offset_shoot_delay(a0)
   move.l     d0,a2
-  ; TODO find correct direction and starting point - this 3 lines are just test code
-  move.w     bob_xpos(a0),df_tld_enm_xpos(a2)                               ; no fraction in spawn struct
-  move.w     bob_ypos(a0),df_tld_enm_ypos(a2)                               ; no fraction in spawn struct
-  move.l     enemybullet_directions+16(a2),df_tld_enm_movement(a2)          ; direction number 5 aka straight down
+  ; hotspot (center) of player ship
+  move.w     ig_om_player_xpos(a4),d2
+  add.w      #PlayerShipWidth/2,d2
+  move.w     ig_om_player_ypos(a4),d3
+  add.w      #PlayerShipHeight/2,d3
+  ; find correct starting point
+  cmp.w      enemy_bounding_box+coll_bounding_box_y2(a0),d3
+  bge.s      .update_loop_bottom
+  cmp.w      enemy_bounding_box+coll_bounding_box_y1(a0),d3
+  blt.s      .update_loop_top
+  cmp.w      enemy_bounding_box+coll_bounding_box_x2(a0),d2
+  bge.s      .update_loop_right
+  ; move left side of enemy bbox in d0,d1
+  move.w     enemy_bounding_box+coll_bounding_box_x1(a0),d0
+  move.w     enemy_bounding_box+coll_bounding_box_y2(a0),d1
+  sub.w      enemy_bounding_box+coll_bounding_box_y1(a0),d1
+  lsr.w      #1,d1
+  add.w      bob_ypos(a0),d1
+  bra.s      .update_loop_call_calc_direction
+.update_loop_right:
+  ; move right side of enemy bbox in d0,d1
+  move.w     enemy_bounding_box+coll_bounding_box_x2(a0),d0
+  move.w     enemy_bounding_box+coll_bounding_box_y2(a0),d1
+  sub.w      enemy_bounding_box+coll_bounding_box_y1(a0),d1
+  lsr.w      #1,d1
+  add.w      bob_ypos(a0),d1
+  bra.s      .update_loop_call_calc_direction
+.update_loop_top:
+  ; move top side of enemy bbox in d0,d1
+  move.w     enemy_bounding_box+coll_bounding_box_x2(a0),d0
+  sub.w      enemy_bounding_box+coll_bounding_box_x1(a0),d0
+  lsr.w      #1,d0
+  add.w      bob_xpos(a0),d0
+  move.w     enemy_bounding_box+coll_bounding_box_y1(a0),d1
+  bra.s      .update_loop_call_calc_direction
+.update_loop_bottom:
+  ; move bottom side of enemy bbox in d0,d1
+  move.w     enemy_bounding_box+coll_bounding_box_x2(a0),d0
+  sub.w      enemy_bounding_box+coll_bounding_box_x1(a0),d0
+  lsr.w      #1,d0
+  add.w      bob_xpos(a0),d0
+  move.w     enemy_bounding_box+coll_bounding_box_y2(a0),d1
+.update_loop_call_calc_direction:
+  ; find direction of bullet - use middle of enemy and player ship as reference points
+  move.w     d0,df_tld_enm_xpos(a2)                                         ; no fraction in spawn struct
+  move.w     d1,df_tld_enm_ypos(a2)                                         ; no fraction in spawn struct
+  bsr        .calc_direction
+  move.l     enemybullet_directions(a2,d0.w),df_tld_enm_movement(a2)
+  ; spawn bullet
   bsr        enemies_spawn_one
 .update_loop_end_of_shooter:
 
@@ -301,6 +346,71 @@ enemies_update:
   dbf        d7,.update_loop
 
   rts
+
+; in:
+;   d0.w - enemy xpos
+;   d1.w - enemy ypos
+;   d2.w - player xpos
+;   d3.w - player ypos
+; out:
+;   d0.w - direction (0-15 (multiplied by 4); clockwise with 0 = right, 4 = down, 8 = left, 12 = up)
+.calc_direction:
+  ; calc diff
+  sub.w      d0,d2
+  sub.w      d1,d3
+
+  ; d5 = target offset for lookup table (octant in bits 4..2 and sector (22.5 degree fragment of secor) in bits 1..0)
+  moveq.l    #0,d5
+
+  ; find octant
+  tst.w      d2
+  bpl.s      .calc_direction_dx_pos
+  neg.w      d2
+  moveq      #16,d5                                                         ; aka "bset #4,d5" but faster
+.calc_direction_dx_pos:
+  tst.w      d3
+  bpl.s      .calc_direction_dy_pos
+  neg.w      d3
+  bset       #3,d5
+.calc_direction_dy_pos:
+  cmp.w      d2,d3
+  ble.s      .calc_direction_no_swap
+  exg        d2,d3
+  bset       #2,d5
+.calc_direction_no_swap:
+
+  ; both points are the same => immediate lookup
+  tst.w      d2
+  beq.s      .calc_direction_lookup
+
+  ; find sector
+  lsl.w      #2,d3
+  cmp.w      d2,d3
+  blt.s      .calc_direction_lookup                                         ; sector 0
+  addq.w     #1,d5
+  move.w     d2,d4
+  add.w      d2,d2
+  add.w      d4,d2
+  cmp.w      d2,d3
+  blt.s      .calc_direction_lookup                                         ; sector 1
+  addq.w     #1,d5                                                          ; sector 2
+
+.calc_direction_lookup:
+  lea        .calc_direction_lookup_table(pc),a3
+  moveq.l    #0,d0
+  move.b     (a3,d5.w),d0
+  rts
+
+; last byte of each line is padding
+.calc_direction_lookup_table:
+  dc.b       0*4,  1*4,  2*4,  0                                            ; octant 0: Right -> Down-Right (0° .. 45°)
+  dc.b       4*4,  3*4,  2*4,  0                                            ; octant 1: Down  -> Down-Right (90° .. 45°)
+  dc.b       0*4,  15*4, 14*4, 0                                            ; octant 2: Right -> Up-Right   (0° .. 315°)
+  dc.b       12*4, 13*4, 14*4, 0                                            ; octant 3: Up    -> Up-Right   (270° .. 315°)
+  dc.b       8*4,  7*4,  6*4,  0                                            ; octant 4: Left  -> Down-Left  (180° .. 135°)
+  dc.b       4*4,  5*4,  6*4,  0                                            ; octant 5: Down  -> Down-Left  (90° .. 135°)
+  dc.b       8*4,  9*4,  10*4, 0                                            ; octant 6: Left  -> Up-Left    (180° .. 225°)
+  dc.b       12*4, 11*4, 10*4, 0                                            ; octant 7: Up    -> Up-Left    (270° .. 225°)
 
 enemies_restore:
   move.l     ig_om_bob_targetbuffer(a4),a1                                  ; base pointer of target buffer
